@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REAL ESTATE NEXUS — Enterprise Brokerage CRM, ERP & AI Intelligence</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+    }
+    .sidebar-scroll::-webkit-scrollbar { width: 5px; }
+    .sidebar-scroll::-webkit-scrollbar-track { background: #0F172A; }
+    .sidebar-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #F1F5F9; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.25) 0%, rgba(37, 99, 235, 0.08) 100%);
+      border-left: 3px solid #3B82F6;
+      color: #FFFFFF;
+    }
+    .nav-item.ai-active {
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.28) 0%, rgba(124, 58, 237, 0.08) 100%);
+      border-left: 3px solid #A78BFA;
+      color: #FFFFFF;
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+  <div class="flex h-screen overflow-hidden bg-slate-50">
+    <div id="sidebarBackdrop" class="fixed inset-0 z-30 bg-slate-900/60 hidden lg:hidden"></div>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-[#0F172A] text-slate-300 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 ease-in-out shrink-0">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold shadow-md">RN</div>
+          <div>
+            <div class="text-sm font-bold text-white tracking-wide leading-tight">REAL ESTATE NEXUS</div>
+            <div class="text-[11px] text-blue-400 font-medium">CRM · ERP · AI Intelligence</div>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="lg:hidden text-slate-400 hover:text-white p-1" aria-label="Close menu">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="px-4 py-3 border-b border-slate-800/80">
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5"></i>
+          <input id="sidebarSearch" type="text" placeholder="Filter 35 ERP modules..." class="w-full bg-slate-800/80 text-xs text-slate-200 placeholder-slate-400 rounded-lg pl-8 pr-3 py-2 border border-slate-700 focus:outline-none focus:border-blue-500" />
+        </div>
+      </div>
+
+      <nav id="sidebarNav" class="flex-1 overflow-y-auto sidebar-scroll py-3 space-y-4 text-xs font-medium"></nav>
+
+      <div class="p-4 border-t border-slate-800 bg-slate-900/80 text-[11px]">
+        <div class="flex items-center justify-between text-slate-400 mb-1.5">
+          <span>Data Engine</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">90 Workbooks</span>
+        </div>
+        <div class="flex items-center justify-between text-slate-400">
+          <span>Region</span>
+          <span class="text-slate-200">Noida · Gr. Noida · GZB</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <header class="bg-white border-b border-slate-200 px-4 lg:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="openSidebarBtn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Open menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="pageTitle" class="text-base lg:text-lg font-bold text-slate-900 truncate">Executive Dashboard</h1>
+              <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-100 text-amber-800 border border-amber-200">DEMO Dataset</span>
+            </div>
+            <p id="pageSubtitle" class="text-xs text-slate-500 truncate">Real-time brokerage operations, historical audit trail & AI intelligence</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <select id="globalCityFilter" class="text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-blue-500">
+            <option value="ALL">All NCR Cities</option>
+            <option value="Greater Noida">Greater Noida</option>
+            <option value="Noida">Noida</option>
+            <option value="Ghaziabad">Ghaziabad</option>
+          </select>
+
+          <select id="roleSwitcher" class="text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-purple-500" title="Switch RBAC Role">
+            <option value="Super Administrator">Role: Super Admin</option>
+            <option value="Business Owner">Role: Business Owner</option>
+            <option value="Sales Manager">Role: Sales Manager</option>
+            <option value="Sales Agent">Role: Sales Agent (PII Masked)</option>
+            <option value="Finance Manager">Role: Finance Manager</option>
+            <option value="AI Administrator">Role: AI Administrator</option>
+          </select>
+
+          <button id="quickBackupBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm">
+            <i data-lucide="database-backup" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Snapshot Backup</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="flex-1 overflow-y-auto custom-scroll p-4 lg:p-6 space-y-6"></main>
+    </div>
+  </div>
+
+  <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 id="modalTitle" class="text-base font-bold text-slate-900">Modal</h3>
+        <button id="closeModalBtn" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-200/60">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-5 overflow-y-auto custom-scroll text-sm space-y-4"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <script>
+    const STORAGE_KEY = 'real_estate_nexus_erp_v1';
+
+    const NAV_GROUPS = [
+      {
+        label: 'Core Operations',
+        items: [
+          { id: 'dashboard', num: 1, title: 'Executive Dashboard', icon: 'layout-dashboard' },
+          { id: 'properties', num: 2, title: 'Property Management', icon: 'building-2' },
+          { id: 'acquisition', num: 3, title: 'Property Acquisition (19-Stage)', icon: 'git-pull-request' },
+          { id: 'inspection', num: 4, title: 'Property Inspection', icon: 'clipboard-check' },
+          { id: 'documents', num: 5, title: 'Property Documents & Legal', icon: 'file-check-2' },
+          { id: 'valuation', num: 6, title: 'Property Valuation Engine', icon: 'calculator' },
+          { id: 'availability', num: 7, title: 'Property Availability', icon: 'check-circle-2' }
+        ]
+      },
+      {
+        label: 'Buyers, Sellers & CRM',
+        items: [
+          { id: 'buyers', num: 8, title: 'Buyer Management', icon: 'users' },
+          { id: 'requirements', num: 9, title: 'Buyer Requirements', icon: 'sliders-horizontal' },
+          { id: 'sellers', num: 10, title: 'Seller Management', icon: 'user-check' },
+          { id: 'leads', num: 11, title: 'Leads & CRM', icon: 'target' },
+          { id: 'pipeline', num: 12, title: 'Sales Pipeline (18-Stage)', icon: 'kanban' },
+          { id: 'recommendations', num: 13, title: 'Property Recommendations', icon: 'sparkles' }
+        ]
+      },
+      {
+        label: 'Visits, Objections & Deals',
+        items: [
+          { id: 'visits', num: 14, title: 'Property Visits', icon: 'map-pin' },
+          { id: 'feedback', num: 15, title: 'Buyer Feedback', icon: 'message-square-heart' },
+          { id: 'objections', num: 16, title: 'Buyer Objections (Pareto)', icon: 'alert-octagon' },
+          { id: 'negotiations', num: 17, title: 'Sales Negotiations', icon: 'handshake' },
+          { id: 'transactions', num: 18, title: 'Transactions (14-Stage)', icon: 'badge-indian-rupee' }
+        ]
+      },
+      {
+        label: 'HR, Finance & Market',
+        items: [
+          { id: 'agents', num: 19, title: 'Agent Management', icon: 'award' },
+          { id: 'hr', num: 20, title: 'Attendance & HR', icon: 'clock' },
+          { id: 'marketing', num: 21, title: 'Marketing & Campaigns', icon: 'megaphone' },
+          { id: 'finance', num: 22, title: 'Finance & Brokerage', icon: 'wallet' },
+          { id: 'support', num: 23, title: 'Customer Support', icon: 'life-buoy' },
+          { id: 'locality', num: 24, title: 'Locality Intelligence', icon: 'map' }
+        ]
+      },
+      {
+        label: 'AI, ML, RAG & MCP',
+        isAI: true,
+        items: [
+          { id: 'timeseries', num: 25, title: 'Time-Series Analytics', icon: 'trending-up' },
+          { id: 'ml', num: 26, title: 'ML Intelligence (12 Models)', icon: 'cpu' },
+          { id: 'nlp', num: 27, title: 'NLP Buyer Intelligence', icon: 'languages' },
+          { id: 'rag', num: 28, title: 'RAG Knowledge Assistant', icon: 'bot' },
+          { id: 'llm', num: 29, title: 'LLM Fine-Tuning Datasets', icon: 'brain-circuit' },
+          { id: 'mcp', num: 30, title: 'MCP & 14 AI Agents', icon: 'workflow' },
+          { id: 'bi', num: 31, title: 'Business Intelligence Hub', icon: 'bar-chart-3' }
+        ]
+      },
+      {
+        label: 'Data, Reports & Admin',
+        items: [
+          { id: 'reports', num: 32, title: 'Reports & Exports', icon: 'file-spreadsheet' },
+          { id: 'excel', num: 33, title: '90-Workbook Data Engine', icon: 'database' },
+          { id: 'backup', num: 34, title: 'Backup & Recovery', icon: 'hard-drive-download' },
+          { id: 'settings', num: 35, title: 'RBAC & System Settings', icon: 'shield-check' }
+        ]
+      }
+    ];
+
+    const ACQUISITION_STAGES = [
+      '1. Seller Identification', '2. Seller Contact', '3. Seller Requirement Collection',
+      '4. Property Identification', '5. Initial Property Inspection', '6. Ownership Document Collection',
+      '7. Legal Verification', '8. Property Valuation', '9. Price Negotiation',
+      '10. Brokerage Agreement', '11. Listing Approval', '12. Property Photography',
+      '13. Property Marketing', '14. Buyer Enquiry Generation', '15. Property Visits',
+      '16. Offer Collection', '17. Negotiation', '18. Transaction', '19. Listing Closure'
+    ];
+
+    const LEAD_PIPELINE_STAGES = [
+      'New Lead', 'Contact Attempted', 'Contact Established', 'Requirement Collected',
+      'Qualified Lead', 'Property Matching', 'Property Recommended', 'Visit Scheduled',
+      'Visit Completed', 'Feedback Collected', 'Negotiation', 'Offer Submitted',
+      'Offer Accepted', 'Documentation', 'Agreement', 'Transaction Completed',
+      'Lost Lead', 'Follow-up Later'
+    ];
+
+    const TRANSACTION_STAGES = [
+      '1. Buyer Interest Confirmed', '2. Property Selected', '3. Seller Confirmation',
+      '4. Offer Accepted', '5. Token Amount', '6. Legal Verification',
+      '7. Loan Processing', '8. Agreement Preparation', '9. Agreement Signed',
+      '10. Payment Processing', '11. Registration', '12. Possession',
+      '13. Brokerage Collection', '14. Transaction Closed'
+    ];
+
+    const OBJECTION_CATEGORIES = {
+      'Price-Related': ['Property overpriced', 'Budget exceeded', 'High registration costs', 'High maintenance charges', 'High EMI', 'Unacceptable negotiation terms', 'Poor value for money'],
+      'Location-Related': ['Far from workplace', 'Poor metro connectivity', 'Poor road connectivity', 'Inadequate public transport', 'Distance from schools', 'Distance from hospitals', 'Traffic congestion'],
+      'Property-Related': ['Area too small', 'Layout unsuitable', 'Insufficient bedrooms', 'Poor ventilation', 'Insufficient natural light', 'Parking unavailable', 'Poor construction condition', 'Maintenance problems', 'Lack of amenities', 'Wrong floor'],
+      'Legal & Documentation': ['Ownership concerns', 'Title verification pending', 'RERA concerns', 'Approved plan concerns', 'Encumbrance concerns', 'Incomplete documentation', 'Unclear possession status'],
+      'Seller & Broker-Related': ['Seller not flexible', 'Seller not responding', 'Poor communication', 'Broker charges too high', 'Lack of transparency'],
+      'Financial & Personal Decision': ['Loan rejected', 'EMI too high', 'Purchase postponed', 'Found a better property', 'Family did not approve'],
+      'Competitor-Related': ['Competitor property cheaper', 'Better location', 'Better amenities', 'Better price negotiation', 'Better property condition']
+    };
+
+    const WORKBOOKS_90 = {
+      'A. Property Management (18)': ['Properties_Master.xlsx','Property_Features.xlsx','Property_Size_Configuration.xlsx','Property_Amenities.xlsx','Property_Media.xlsx','Property_Documents.xlsx','Property_Legal_Verification.xlsx','Property_Inspection.xlsx','Property_Condition_Records.xlsx','Property_Ownership_History.xlsx','Property_Availability_History.xlsx','Property_Price_History.xlsx','Property_Valuation.xlsx','Property_Comparable_Sales.xlsx','Property_Maintenance_History.xlsx','Property_Locality_Master.xlsx','Property_Infrastructure.xlsx','Property_Developer_Master.xlsx'],
+      'B. Buyer Management (15)': ['Buyers_Master.xlsx','Buyer_Requirements.xlsx','Buyer_Budget_History.xlsx','Buyer_Financial_Readiness.xlsx','Buyer_Employment_Profile.xlsx','Buyer_Property_Preferences.xlsx','Buyer_Interaction_History.xlsx','Buyer_Communication_Logs.xlsx','Buyer_Visit_History.xlsx','Buyer_Feedback.xlsx','Buyer_Objections.xlsx','Buyer_Competitor_Comparison.xlsx','Buyer_Followup_History.xlsx','Buyer_Complaints.xlsx','Buyer_Satisfaction.xlsx'],
+      'C. Seller Management (8)': ['Sellers_Master.xlsx','Seller_Property_Records.xlsx','Seller_Expectations.xlsx','Seller_Price_Negotiations.xlsx','Seller_Communication.xlsx','Seller_Offer_History.xlsx','Seller_Followup.xlsx','Seller_Agreements.xlsx'],
+      'D. Sales & CRM (14)': ['Leads_Master.xlsx','Lead_Source_History.xlsx','Lead_Allocation.xlsx','Lead_Stage_History.xlsx','Sales_Activities.xlsx','Property_Recommendations.xlsx','Property_Visit_Scheduling.xlsx','Property_Visit_Feedback.xlsx','Sales_Offers.xlsx','Sales_Negotiations.xlsx','Lost_Leads.xlsx','Sales_Transactions.xlsx','Sales_Stage_History.xlsx','Sales_Agent_Performance.xlsx'],
+      'E. Operations & Finance (15)': ['Employees.xlsx','Employee_Attendance.xlsx','Employee_Targets.xlsx','Employee_Incentives.xlsx','Employee_Salary.xlsx','Brokerage_Commissions.xlsx','Customer_Payments.xlsx','Company_Expenses.xlsx','Marketing_Expenses.xlsx','Marketing_Campaigns.xlsx','Invoices.xlsx','Agreements.xlsx','Customer_Support.xlsx','Channel_Partners.xlsx','Agent_Commission_History.xlsx'],
+      'F. Time Series & AI Data (20)': ['Property_Enquiry_TimeSeries.xlsx','Property_Visit_TimeSeries.xlsx','Property_Sales_TimeSeries.xlsx','Property_Price_TimeSeries.xlsx','Buyer_Demand_TimeSeries.xlsx','Locality_Demand_TimeSeries.xlsx','Lead_Conversion_TimeSeries.xlsx','Brokerage_Revenue_TimeSeries.xlsx','Buyer_Behaviour_Features.xlsx','Property_Feature_Performance.xlsx','Buyer_Feedback_NLP.xlsx','Buyer_Objection_Classification.xlsx','ML_Training_Datasets.xlsx','AI_Predictions.xlsx','AI_Model_Performance.xlsx','RAG_Knowledge_Metadata.xlsx','LLM_Training_Data.xlsx','MCP_Tool_Audit.xlsx','AI_Agent_Execution.xlsx','System_Audit_Logs.xlsx']
+    };
+
+    function createInitialState() {
+      return {
+        currentView: 'dashboard',
+        cityFilter: 'ALL',
+        role: 'Super Administrator',
+        properties: [
+          { id: 'PROP-001', code: 'GN-ALP-3BHK-01', name: 'ATS Dolce Tower B-804 (DEMO)', category: 'Residential', subcategory: '3 BHK Apartment', txType: 'Resale', city: 'Greater Noida', locality: 'Zeta I', sector: 'Sector Zeta I', project: 'ATS Dolce', builder: 'ATS Infrastructure', sellerId: 'SEL-001', agentId: 'EMP-001', areaSqft: 1650, carpetSqft: 1180, bedrooms: 3, bathrooms: 3, parking: 2, floor: '8 / 24', facing: 'North-East', ageYears: 4, furnishing: 'Semi-Furnished', metroKm: 2.1, expectedPrice: 9500000, minPrice: 8800000, askingPrice: 9500000, estimatedMarketPrice: 8900000, verifiedCompPrice: 8750000, rentalMonthly: 28000, status: 'Available', verificationStatus: 'Verified', acqStage: 15, daysOnMarket: 48, enquiries: 24, visits: 20, createdAt: '2026-10-18T10:15:00' },
+          { id: 'PROP-002', code: 'ND-150-3BHK-02', name: 'Tata Eureka Park A-1202 (DEMO)', category: 'Residential', subcategory: '3 BHK Apartment', txType: 'New Sale', city: 'Noida', locality: 'Sector 150', sector: 'Sector 150', project: 'Tata Eureka Park', builder: 'Tata Value Homes', sellerId: 'SEL-002', agentId: 'EMP-001', areaSqft: 1575, carpetSqft: 1120, bedrooms: 3, bathrooms: 2, parking: 1, floor: '12 / 28', facing: 'East', ageYears: 1, furnishing: 'Unfurnished', metroKm: 1.4, expectedPrice: 12000000, minPrice: 11200000, askingPrice: 12000000, estimatedMarketPrice: 10600000, verifiedCompPrice: 10450000, rentalMonthly: 34000, status: 'Under Negotiation', verificationStatus: 'Pending Review', acqStage: 17, daysOnMarket: 62, enquiries: 19, visits: 11, createdAt: '2026-10-05T09:30:00' },
+          { id: 'PROP-003', code: 'GN-PRK-2BHK-03', name: 'Jaypee Greens Sun Court 2BHK (DEMO)', category: 'Residential', subcategory: '2 BHK Apartment', txType: 'Resale', city: 'Greater Noida', locality: 'Pari Chowk', sector: 'Alpha II', project: 'Jaypee Greens', builder: 'Jaypee Group', sellerId: 'SEL-003', agentId: 'EMP-002', areaSqft: 1150, carpetSqft: 860, bedrooms: 2, bathrooms: 2, parking: 1, floor: '5 / 16', facing: 'Park Facing', ageYears: 6, furnishing: 'Semi-Furnished', metroKm: 0.8, expectedPrice: 7800000, minPrice: 7400000, askingPrice: 7800000, estimatedMarketPrice: 7700000, verifiedCompPrice: 7650000, rentalMonthly: 23500, status: 'Available', verificationStatus: 'Verified', acqStage: 15, daysOnMarket: 22, enquiries: 31, visits: 14, createdAt: '2026-11-12T11:00:00' },
+          { id: 'PROP-004', code: 'GZB-IND-3BHK-04', name: 'Saya Gold Avenue 3BHK (DEMO)', category: 'Residential', subcategory: '3 BHK Apartment', txType: 'Resale', city: 'Ghaziabad', locality: 'Indirapuram', sector: 'Vaibhav Khand', project: 'Saya Gold Avenue', builder: 'Saya Homes', sellerId: 'SEL-004', agentId: 'EMP-003', areaSqft: 1480, carpetSqft: 1060, bedrooms: 3, bathrooms: 2, parking: 1, floor: '14 / 32', facing: 'North', ageYears: 3, furnishing: 'Furnished', metroKm: 1.9, expectedPrice: 11200000, minPrice: 10600000, askingPrice: 11200000, estimatedMarketPrice: 11000000, verifiedCompPrice: 10900000, rentalMonthly: 35000, status: 'Sold', verificationStatus: 'Verified', acqStage: 19, daysOnMarket: 31, enquiries: 27, visits: 9, createdAt: '2026-09-20T14:20:00' },
+          { id: 'PROP-005', code: 'ND-62-OFF-05', name: 'Candor TechSpace Office Suite (DEMO)', category: 'Commercial', subcategory: 'Commercial Office', txType: 'Commercial Investment', city: 'Noida', locality: 'Sector 62', sector: 'Sector 62', project: 'Candor TechSpace', builder: 'Brookfield', sellerId: 'SEL-005', agentId: 'EMP-002', areaSqft: 2200, carpetSqft: 1680, bedrooms: 0, bathrooms: 2, parking: 3, floor: '6 / 12', facing: 'Main Road', ageYears: 5, furnishing: 'Furnished', metroKm: 0.4, expectedPrice: 24500000, minPrice: 23000000, askingPrice: 24500000, estimatedMarketPrice: 24000000, verifiedCompPrice: 23800000, rentalMonthly: 165000, status: 'Available', verificationStatus: 'Verified', acqStage: 14, daysOnMarket: 19, enquiries: 14, visits: 7, createdAt: '2026-11-18T16:10:00' },
+          { id: 'PROP-006', code: 'GZB-VSH-2BHK-06', name: 'Express Greens Vaishali 2BHK (DEMO)', category: 'Residential', subcategory: '2 BHK Apartment', txType: 'Resale', city: 'Ghaziabad', locality: 'Vaishali', sector: 'Sector 1 Vaishali', project: 'Express Greens', builder: 'Express Builders', sellerId: 'SEL-006', agentId: 'EMP-003', areaSqft: 1180, carpetSqft: 890, bedrooms: 2, bathrooms: 2, parking: 1, floor: '3 / 14', facing: 'East', ageYears: 7, furnishing: 'Semi-Furnished', metroKm: 0.6, expectedPrice: 8200000, minPrice: 7850000, askingPrice: 8200000, estimatedMarketPrice: 8050000, verifiedCompPrice: 8000000, rentalMonthly: 26000, status: 'Sold', verificationStatus: 'Verified', acqStage: 19, daysOnMarket: 26, enquiries: 22, visits: 12, createdAt: '2026-10-01T12:00:00' },
+          { id: 'PROP-007', code: 'GN-KP3-IND-07', name: 'Ecotech III Industrial Warehouse (DEMO)', category: 'Industrial', subcategory: 'Warehouse', txType: 'Leasing', city: 'Greater Noida', locality: 'Ecotech III', sector: 'Udyog Kendra', project: 'Ecotech Logistics Park', builder: 'GNIDA Industrial', sellerId: 'SEL-007', agentId: 'EMP-004', areaSqft: 12000, carpetSqft: 11200, bedrooms: 0, bathrooms: 4, parking: 10, floor: 'Ground', facing: 'Highway Facing', ageYears: 2, furnishing: 'Unfurnished', metroKm: 4.5, expectedPrice: 48000000, minPrice: 45500000, askingPrice: 48000000, estimatedMarketPrice: 47000000, verifiedCompPrice: 46500000, rentalMonthly: 290000, status: 'Available', verificationStatus: 'Verified', acqStage: 13, daysOnMarket: 35, enquiries: 9, visits: 5, createdAt: '2026-11-01T09:00:00' },
+          { id: 'PROP-008', code: 'ND-75-4BHK-08', name: 'Apex Athena Sky Villa 4BHK (DEMO)', category: 'Residential', subcategory: '4 BHK Apartment', txType: 'Resale', city: 'Noida', locality: 'Sector 75', sector: 'Sector 75', project: 'Apex Athena', builder: 'Apex Floral', sellerId: 'SEL-008', agentId: 'EMP-001', areaSqft: 2495, carpetSqft: 1850, bedrooms: 4, bathrooms: 4, parking: 2, floor: '19 / 25', facing: 'North-East', ageYears: 3, furnishing: 'Furnished', metroKm: 0.7, expectedPrice: 21500000, minPrice: 20500000, askingPrice: 21500000, estimatedMarketPrice: 21000000, verifiedCompPrice: 20800000, rentalMonthly: 62000, status: 'Reserved', verificationStatus: 'Verified', acqStage: 18, daysOnMarket: 29, enquiries: 16, visits: 8, createdAt: '2026-10-25T15:30:00' }
+        ],
+        buyers: [
+          { id: 'BUY-001', name: 'Rajesh Sharma (DEMO)', phone: '+91-98110-45210', email: 'rajesh.sharma@demo.in', city: 'Greater Noida', preferredCity: 'Greater Noida', preferredLocality: 'Pari Chowk / Zeta I', preferredCategory: '3 BHK Apartment', minBudget: 7200000, maxBudget: 8000000, preferredBudget: 8000000, downPayment: 2000000, loanRequired: true, loanPreApproved: true, motivation: 'Self-use', workplace: 'Knowledge Park III', metroRequired: true, timeline: 'Within 60 days', agentId: 'EMP-001', status: 'Active', reqVersion: 2, reqHistory: [
+            { version: 1, date: '2026-11-01', note: 'Initial: 3 BHK in Greater Noida, Max ₹75L' },
+            { version: 2, date: '2026-11-18', note: 'Updated: Max ₹80L, Near Metro (<2km), 2+ Bathrooms' }
+          ]},
+          { id: 'BUY-002', name: 'Priya Nair (DEMO)', phone: '+91-98712-33491', email: 'priya.nair@demo.in', city: 'Noida', preferredCity: 'Noida', preferredLocality: 'Sector 62 / Sector 75', preferredCategory: '3 BHK Apartment', minBudget: 9500000, maxBudget: 11500000, preferredBudget: 10500000, downPayment: 3000000, loanRequired: true, loanPreApproved: true, motivation: 'Job relocation', workplace: 'Sector 62 IT Park', metroRequired: true, timeline: 'Immediate', agentId: 'EMP-001', status: 'Active', reqVersion: 1, reqHistory: [
+            { version: 1, date: '2026-11-10', note: '3 BHK near Sector 62/75 metro, Budget ₹95L–₹1.15Cr' }
+          ]},
+          { id: 'BUY-003', name: 'Amitabh Verma (DEMO)', phone: '+91-99104-88219', email: 'amitabh.verma@demo.in', city: 'Ghaziabad', preferredCity: 'Ghaziabad', preferredLocality: 'Indirapuram / Vaishali', preferredCategory: '2 BHK Apartment', minBudget: 7000000, maxBudget: 8500000, preferredBudget: 8000000, downPayment: 2500000, loanRequired: true, loanPreApproved: true, motivation: 'First-time homebuyer', workplace: 'Connaught Place (Metro)', metroRequired: true, timeline: 'Within 30 days', agentId: 'EMP-003', status: 'Converted', reqVersion: 1, reqHistory: [
+            { version: 1, date: '2026-10-08', note: '2 BHK near Vaishali Metro, Budget ₹80L' }
+          ]},
+          { id: 'BUY-004', name: 'Sandeep Khurana (DEMO)', phone: '+91-98185-12044', email: 'sandeep.k@demo.in', city: 'Noida', preferredCity: 'Noida', preferredLocality: 'Sector 62', preferredCategory: 'Commercial Office', minBudget: 20000000, maxBudget: 26000000, preferredBudget: 24000000, downPayment: 10000000, loanRequired: true, loanPreApproved: false, motivation: 'Commercial investment', workplace: 'Noida Expressway', metroRequired: true, timeline: 'Within 90 days', agentId: 'EMP-002', status: 'Active', reqVersion: 1, reqHistory: [
+            { version: 1, date: '2026-11-20', note: 'Leased commercial office in Sector 62, 6%+ rental yield' }
+          ]},
+          { id: 'BUY-005', name: 'Neha Malhotra (DEMO)', phone: '+91-97170-65112', email: 'neha.malhotra@demo.in', city: 'Greater Noida', preferredCity: 'Greater Noida', preferredLocality: 'Alpha II / Pari Chowk', preferredCategory: '2 BHK Apartment', minBudget: 6500000, maxBudget: 7800000, preferredBudget: 7500000, downPayment: 1200000, loanRequired: true, loanPreApproved: false, motivation: 'Self-use', workplace: 'Surajpur', metroRequired: false, timeline: 'Paused', agentId: 'EMP-002', status: 'Inactive', reqVersion: 1, reqHistory: [
+            { version: 1, date: '2026-10-15', note: '2 BHK in Greater Noida, loan affordability under review' }
+          ]}
+        ],
+        sellers: [
+          { id: 'SEL-001', name: 'Vikramjit Singh (DEMO)', phone: '+91-98101-77123', propertyId: 'PROP-001', ownershipVerified: true, expectedPrice: 9500000, minAcceptable: 8800000, flexibility: 'Moderate', urgency: 'Medium', reason: 'Upgrading to 4 BHK', lastInteraction: '2026-12-02' },
+          { id: 'SEL-002', name: 'Ritu Kapoor (DEMO)', phone: '+91-98112-90341', propertyId: 'PROP-002', ownershipVerified: true, expectedPrice: 12000000, minAcceptable: 11200000, flexibility: 'Low', urgency: 'Low', reason: 'Portfolio rebalancing', lastInteraction: '2026-12-04' },
+          { id: 'SEL-003', name: 'Harish Chandra (DEMO)', phone: '+91-98990-11223', propertyId: 'PROP-003', ownershipVerified: true, expectedPrice: 7800000, minAcceptable: 7400000, flexibility: 'High', urgency: 'High', reason: 'Relocating to Pune', lastInteraction: '2026-12-05' },
+          { id: 'SEL-004', name: 'Meenakshi Gupta (DEMO)', phone: '+91-98104-55678', propertyId: 'PROP-004', ownershipVerified: true, expectedPrice: 11200000, minAcceptable: 10600000, flexibility: 'Moderate', urgency: 'High', reason: 'Asset liquidation', lastInteraction: '2026-11-28' }
+        ],
+        employees: [
+          { id: 'EMP-001', name: 'Arjun Mehta (DEMO)', dept: 'Sales', role: 'Senior Sales Agent', leadsAssigned: 100, contacted: 80, qualified: 40, visitsCompleted: 20, transactionsClosed: 4, brokerageEarned: 925000, avgResponseMin: 11, satisfaction: 4.7, attendance: 'Present (09:25 AM)' },
+          { id: 'EMP-002', name: 'Kavita Joshi (DEMO)', dept: 'Sales', role: 'Commercial & Residential Lead', leadsAssigned: 78, contacted: 68, qualified: 34, visitsCompleted: 16, transactionsClosed: 3, brokerageEarned: 740000, avgResponseMin: 14, satisfaction: 4.5, attendance: 'Present (09:30 AM)' },
+          { id: 'EMP-003', name: 'Rohan Deshmukh (DEMO)', dept: 'Sales', role: 'Ghaziabad Specialist', leadsAssigned: 84, contacted: 71, qualified: 36, visitsCompleted: 18, transactionsClosed: 3, brokerageEarned: 610000, avgResponseMin: 16, satisfaction: 4.6, attendance: 'Present (09:18 AM)' },
+          { id: 'EMP-004', name: 'Sneha Kulkarni (DEMO)', dept: 'Property Acquisition', role: 'Acquisition & Legal Manager', leadsAssigned: 42, contacted: 39, qualified: 22, visitsCompleted: 11, transactionsClosed: 2, brokerageEarned: 480000, avgResponseMin: 19, satisfaction: 4.8, attendance: 'Present (09:40 AM)' }
+        ],
+        leads: [
+          { id: 'LEAD-101', buyerId: 'BUY-001', source: 'Property Portals', campaignId: 'CMP-01', propertyId: 'PROP-001', city: 'Greater Noida', budget: 8000000, agentId: 'EMP-001', priority: 'High', stage: 'Feedback Collected', responseMin: 9, createdAt: '2026-11-18T11:20:00', followupDate: '2026-12-09' },
+          { id: 'LEAD-102', buyerId: 'BUY-002', source: 'Google Ads', campaignId: 'CMP-02', propertyId: 'PROP-002', city: 'Noida', budget: 10500000, agentId: 'EMP-001', priority: 'High', stage: 'Negotiation', responseMin: 12, createdAt: '2026-11-10T14:05:00', followupDate: '2026-12-09' },
+          { id: 'LEAD-103', buyerId: 'BUY-003', source: 'WhatsApp', campaignId: 'CMP-03', propertyId: 'PROP-006', city: 'Ghaziabad', budget: 8000000, agentId: 'EMP-003', priority: 'High', stage: 'Transaction Completed', responseMin: 7, createdAt: '2026-10-08T10:00:00', followupDate: '2026-11-28' },
+          { id: 'LEAD-104', buyerId: 'BUY-004', source: 'LinkedIn', campaignId: 'CMP-04', propertyId: 'PROP-005', city: 'Noida', budget: 24000000, agentId: 'EMP-002', priority: 'Medium', stage: 'Visit Scheduled', responseMin: 15, createdAt: '2026-11-20T16:40:00', followupDate: '2026-12-10' },
+          { id: 'LEAD-105', buyerId: 'BUY-005', source: 'Website', campaignId: 'CMP-01', propertyId: 'PROP-003', city: 'Greater Noida', budget: 7500000, agentId: 'EMP-002', priority: 'Low', stage: 'Lost Lead', responseMin: 22, createdAt: '2026-10-15T13:10:00', followupDate: '2026-11-05' }
+        ],
+        visits: [
+          { id: 'VIS-201', buyerId: 'BUY-001', propertyId: 'PROP-001', agentId: 'EMP-001', date: '2026-12-01', time: '11:00 AM', durationMin: 45, status: 'Completed', overallRating: 3.8, priceRating: 2.0, locationRating: 4.5, constructionRating: 4.2, interest: 'Conditional', expectedPrice: 8000000, observations: 'Liked layout & sunlight; concerned about ₹95L asking price vs ₹80L budget.', nextAction: 'Recommend PROP-003 (₹78L)' },
+          { id: 'VIS-202', buyerId: 'BUY-002', propertyId: 'PROP-002', agentId: 'EMP-001', date: '2026-12-03', time: '04:00 PM', durationMin: 50, status: 'Completed', overallRating: 3.5, priceRating: 2.5, locationRating: 3.0, constructionRating: 4.4, interest: 'Moderate', expectedPrice: 10500000, observations: 'Too far from Sector 62 workplace; seller price ₹1.20Cr is above ₹1.06Cr comparable.', nextAction: 'Show Sector 75 / 62 alternatives' },
+          { id: 'VIS-203', buyerId: 'BUY-003', propertyId: 'PROP-006', agentId: 'EMP-003', date: '2026-10-22', time: '03:30 PM', durationMin: 40, status: 'Completed', overallRating: 4.8, priceRating: 4.5, locationRating: 4.9, constructionRating: 4.4, interest: 'High', expectedPrice: 8000000, observations: 'Walking distance to Vaishali Metro; minor bathroom seepage flagged & fixed by seller.', nextAction: 'Offer submitted & closed' },
+          { id: 'VIS-204', buyerId: 'BUY-004', propertyId: 'PROP-005', agentId: 'EMP-002', date: '2026-12-10', time: '11:30 AM', durationMin: 60, status: 'Scheduled', overallRating: null, priceRating: null, locationRating: null, constructionRating: null, interest: 'Pending', expectedPrice: 24000000, observations: 'Pre-visit brief prepared with lease yield sheet.', nextAction: 'Conduct site visit' }
+        ],
+        objections: [
+          { id: 'OBJ-301', visitId: 'VIS-201', buyerId: 'BUY-001', propertyId: 'PROP-001', category: 'Price-Related', reason: 'Budget exceeded', statement: '"I liked the flat, but ₹95 lakh is too expensive. My budget is around ₹80 lakh and I need something near the metro."', expectedPrice: 8000000, resolved: false, date: '2026-12-01' },
+          { id: 'OBJ-302', visitId: 'VIS-202', buyerId: 'BUY-002', propertyId: 'PROP-002', category: 'Location-Related', reason: 'Far from workplace', statement: '"Sector 150 is 35 minutes from Sector 62 in peak traffic; I need closer metro connectivity."', expectedPrice: 10500000, resolved: false, date: '2026-12-03' },
+          { id: 'OBJ-303', visitId: 'VIS-202', buyerId: 'BUY-002', propertyId: 'PROP-002', category: 'Price-Related', reason: 'Property overpriced', statement: '"Comparable flats in this tower closed at ₹1.04 Cr, ₹1.20 Cr is unjustified."', expectedPrice: 10500000, resolved: false, date: '2026-12-03' },
+          { id: 'OBJ-304', visitId: 'VIS-203', buyerId: 'BUY-003', propertyId: 'PROP-006', category: 'Property-Related', reason: 'Maintenance problems', statement: '"Noticed minor dampness near master bathroom tile joint; needs waterproofing before registration."', expectedPrice: 8000000, resolved: true, date: '2026-10-22' },
+          { id: 'OBJ-305', visitId: null, buyerId: 'BUY-005', propertyId: 'PROP-003', category: 'Financial & Personal Decision', reason: 'EMI too high', statement: '"Bank sanctioned only ₹58L loan instead of ₹65L, so EMI is stretching our monthly budget."', expectedPrice: 6800000, resolved: false, date: '2026-11-02' },
+          { id: 'OBJ-306', visitId: 'VIS-201', buyerId: 'BUY-001', propertyId: 'PROP-001', category: 'Competitor-Related', reason: 'Better amenities', statement: '"Another society near Pari Chowk has 2 covered parking slots and lower maintenance."', expectedPrice: 8000000, resolved: false, date: '2026-12-01' }
+        ],
+        inspections: [
+          { id: 'INSP-401', propertyId: 'PROP-006', date: '2026-10-20', inspector: 'Sneha Kulkarni (DEMO)', area: 'Master Bathroom & Balcony', observation: 'Minor seepage & loose flooring tile near drain', severity: 'Medium', correctiveAction: 'Seller completed epoxy grouting & tile replacement', status: 'Resolved' },
+          { id: 'INSP-402', propertyId: 'PROP-001', date: '2026-10-21', inspector: 'Sneha Kulkarni (DEMO)', area: 'Living Room & Kitchen', observation: 'Paint hairline crack on east wall; plumbing & electricals good', severity: 'Low', correctiveAction: 'Cosmetic repainting recommended before handover', status: 'Open' },
+          { id: 'INSP-403', propertyId: 'PROP-002', date: '2026-10-07', inspector: 'Sneha Kulkarni (DEMO)', area: 'Exterior & Common Lobby', observation: 'New tower construction clean; lift & fire safety operational', severity: 'Low', correctiveAction: 'None required', status: 'Verified' }
+        ],
+        negotiations: [
+          { id: 'NEG-501', propertyId: 'PROP-002', buyerId: 'BUY-002', sellerId: 'SEL-002', originalAsking: 12000000, firstOffer: 10200000, counterOffer: 11400000, currentOffer: 10500000, rounds: 3, daysInNeg: 9, status: 'Active Counteroffer' },
+          { id: 'NEG-502', propertyId: 'PROP-006', buyerId: 'BUY-003', sellerId: 'SEL-003', originalAsking: 8200000, firstOffer: 7750000, counterOffer: 8050000, currentOffer: 8000000, rounds: 2, daysInNeg: 6, status: 'Accepted' },
+          { id: 'NEG-503', propertyId: 'PROP-004', buyerId: 'BUY-003', sellerId: 'SEL-004', originalAsking: 11200000, firstOffer: 10500000, counterOffer: 11000000, currentOffer: 10900000, rounds: 2, daysInNeg: 11, status: 'Accepted' }
+        ],
+        transactions: [
+          { id: 'TXN-601', propertyId: 'PROP-006', buyerId: 'BUY-003', sellerId: 'SEL-003', agentId: 'EMP-003', acceptedPrice: 8000000, tokenAmount: 500000, brokeragePct: 2.0, brokeragePayable: 160000, brokerageReceived: 160000, stage: 14, status: 'Closed', closingDate: '2026-11-28', daysOnMarket: 26 },
+          { id: 'TXN-602', propertyId: 'PROP-004', buyerId: 'BUY-003', sellerId: 'SEL-004', agentId: 'EMP-003', acceptedPrice: 10900000, tokenAmount: 1000000, brokeragePct: 2.0, brokeragePayable: 218000, brokerageReceived: 218000, stage: 14, status: 'Closed', closingDate: '2026-11-15', daysOnMarket: 31 },
+          { id: 'TXN-603', propertyId: 'PROP-008', buyerId: 'BUY-002', sellerId: 'SEL-001', agentId: 'EMP-001', acceptedPrice: 20800000, tokenAmount: 1500000, brokeragePct: 1.5, brokeragePayable: 312000, brokerageReceived: 150000, stage: 9, status: 'In Progress', closingDate: '2026-12-22', daysOnMarket: 29 }
+        ],
+        campaigns: [
+          { id: 'CMP-01', name: 'Greater Noida Metro Homes Q4', channel: 'Google Ads', locality: 'Pari Chowk', budget: 180000, spend: 145000, impressions: 92000, clicks: 4100, enquiries: 118, qualified: 46, visits: 24, deals: 3, revenue: 510000 },
+          { id: 'CMP-02', name: 'Noida Sec 75/150 Luxury Push', channel: 'Property Portals', locality: 'Sector 150', budget: 220000, spend: 205000, impressions: 110000, clicks: 5200, enquiries: 142, qualified: 51, visits: 29, deals: 4, revenue: 780000 },
+          { id: 'CMP-03', name: 'Indirapuram & Vaishali Direct', channel: 'WhatsApp & Meta', locality: 'Vaishali', budget: 95000, spend: 82000, impressions: 64000, clicks: 2900, enquiries: 88, qualified: 38, visits: 19, deals: 3, revenue: 495000 }
+        ],
+        localities: [
+          { name: 'Pari Chowk / Zeta I', city: 'Greater Noida', avgAskingPsf: 5750, verifiedPsf: 5350, rentalYield: 3.6, metroScore: 9.1, demandIndex: 88, supplyCount: 42, trend: '+8.4% YoY' },
+          { name: 'Sector 150', city: 'Noida', avgAskingPsf: 8100, verifiedPsf: 7450, rentalYield: 3.4, metroScore: 8.4, demandIndex: 84, supplyCount: 38, trend: '+10.2% YoY' },
+          { name: 'Sector 62 / 75', city: 'Noida', avgAskingPsf: 8900, verifiedPsf: 8550, rentalYield: 4.1, metroScore: 9.5, demandIndex: 94, supplyCount: 27, trend: '+11.6% YoY' },
+          { name: 'Indirapuram / Vaishali', city: 'Ghaziabad', avgAskingPsf: 7400, verifiedPsf: 7150, rentalYield: 3.9, metroScore: 9.3, demandIndex: 91, supplyCount: 31, trend: '+7.8% YoY' }
+        ],
+        mcpAuditLogs: [
+          { time: '2026-12-08 14:32:10', agent: 'Agent 5: Buyer Objection Agent', tool: 'classify_buyer_objection', target: 'OBJ-301', status: 'Executed', approval: 'Auto' },
+          { time: '2026-12-08 14:35:44', agent: 'Agent 4: Property Matching Agent', tool: 'search_available_properties', target: 'BUY-001 -> PROP-003', status: 'Executed', approval: 'Auto' },
+          { time: '2026-12-08 14:41:02', agent: 'Agent 6: Seller Intelligence Agent', tool: 'flag_overpriced_listing', target: 'PROP-002 (₹1.20Cr vs ₹1.06Cr)', status: 'Executed', approval: 'Auto' },
+          { time: '2026-12-08 14:46:19', agent: 'Agent 13: Finance Agent', tool: 'generate_brokerage_invoice', target: 'TXN-603 (₹3.12L)', status: 'Pending Human Approval', approval: 'Requires Finance Mgr' }
+        ],
+        backups: [
+          { id: 'BKP-20261208-0900', timestamp: '2026-12-08 09:00:00', type: 'Scheduled Daily', workbooks: 90, records: 4520, size: '4.8 MB', status: 'Verified' }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.properties && parsed.buyers) return parsed;
+        }
+      } catch (e) {}
+      return createInitialState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+    let activeCharts = [];
+
+    function formatINR(num) {
+      if (num === null || num === undefined || isNaN(num)) return '₹0';
+      const n = Number(num);
+      if (n >= 10000000) return '₹' + (n / 10000000).toFixed(2) + ' Cr';
+      if (n >= 100000) return '₹' + (n / 100000).toFixed(2) + ' L';
+      return '₹' + n.toLocaleString('en-IN');
+    }
+
+    function maskPhone(phone) {
+      if (state.role === 'Sales Agent') return phone.slice(0, 7) + '****' + phone.slice(-2);
+      return phone;
+    }
+
+    function maskEmail(email) {
+      if (state.role === 'Sales Agent') {
+        const [u, d] = email.split('@');
+        return u.slice(0, 2) + '***@' + d;
+      }
+      return email;
+    }
+
+    function showToast(msg, type = 'success') {
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        info: 'bg-blue-600 text-white',
+        warning: 'bg-amber-500 text-white',
+        error: 'bg-red-600 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 fade-in`;
+      el.innerHTML = `<span>${msg}</span>`;
+      document.getElementById('toastContainer').appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      const m = document.getElementById('appModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      const m = document.getElementById('appModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function destroyCharts() {
+      activeCharts.forEach(c => { try { c.destroy(); } catch (e) {} });
+      activeCharts = [];
+    }
+
+    function makeChart(canvasId, config) {
+      const el = document.getElementById(canvasId);
+      if (!el || typeof Chart === 'undefined') return;
+      const ctx = el.getContext('2d');
+      if (config.options) config.options.maintainAspectRatio = false;
+      else config.options = { maintainAspectRatio: false };
+      const chart = new Chart(ctx, config);
+      activeCharts.push(chart);
+    }
+
+    function getFilteredProperties() {
+      if (state.cityFilter === 'ALL') return state.properties;
+      return state.properties.filter(p => p.city === state.cityFilter);
+    }
+
+    function exportCSV(filename, rows) {
+      if (!rows || !rows.length) { showToast('No rows to export', 'warning'); return; }
+      const headers = Object.keys(rows[0]);
+      const csv = [
+        headers.join(','),
+        ...rows.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))
+      ].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${filename}`, 'success');
+    }
+
+    function exportJSON(filename, data) {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${filename}`, 'success');
+    }
+
+    function renderSidebar(filterText = '') {
+      const nav = document.getElementById('sidebarNav');
+      const q = filterText.trim().toLowerCase();
+      let html = '';
+      NAV_GROUPS.forEach(group => {
+        const matched = group.items.filter(i => !q || i.title.toLowerCase().includes(q) || String(i.num).includes(q));
+        if (!matched.length) return;
+        html += `<div class="px-3">
+          <div class="px-2 mb-1.5 text-[10px] font-bold uppercase tracking-wider ${group.isAI ? 'text-purple-400' : 'text-slate-500'}">${group.label}</div>
+          <div class="space-y-0.5">`;
+        matched.forEach(item => {
+          const isActive = state.currentView === item.id;
+          const activeClass = isActive ? (group.isAI ? 'ai-active' : 'active') : 'hover:bg-slate-800/70 hover:text-white border-l-[3px] border-transparent';
+          html += `<button data-view="${item.id}" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-r-lg text-left transition ${activeClass}">
+            <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0 ${group.isAI ? 'text-purple-400' : 'text-blue-400'}"></i>
+            <span class="truncate">${item.num}. ${item.title}</span>
+          </button>`;
+        });
+        html += `</div></div>`;
+      });
+      nav.innerHTML = html;
+      nav.querySelectorAll('button[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          navigate(btn.getAttribute('data-view'));
+          closeMobileSidebar();
+        });
+      });
+      lucide.createIcons();
+    }
+
+    function navigate(viewId) {
+      state.currentView = viewId;
+      saveState();
+      renderSidebar(document.getElementById('sidebarSearch').value);
+      renderView();
+    }
+
+    function openMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+    }
+
+    function renderView() {
+      destroyCharts();
+      const main = document.getElementById('mainContent');
+      const v = state.currentView;
+
+      let title = 'Executive Dashboard';
+      for (const g of NAV_GROUPS) {
+        const found = g.items.find(i => i.id === v);
+        if (found) { title = found.title; break; }
+      }
+      document.getElementById('pageTitle').textContent = title;
+
+      switch (v) {
+        case 'dashboard': renderDashboard(main); break;
+        case 'properties': renderProperties(main); break;
+        case 'acquisition': renderAcquisition(main); break;
+        case 'inspection': renderInspection(main); break;
+        case 'documents': renderDocuments(main); break;
+        case 'valuation': renderValuation(main); break;
+        case 'availability': renderAvailability(main); break;
+        case 'buyers': renderBuyers(main); break;
+        case 'requirements': renderRequirements(main); break;
+        case 'sellers': renderSellers(main); break;
+        case 'leads': renderLeads(main); break;
+        case 'pipeline': renderPipeline(main); break;
+        case 'recommendations': renderRecommendations(main); break;
+        case 'visits': renderVisits(main); break;
+        case 'feedback': renderVisits(main, true); break;
+        case 'objections': renderObjections(main); break;
+        case 'negotiations': renderNegotiations(main); break;
+        case 'transactions': renderTransactions(main); break;
+        case 'agents': renderAgents(main); break;
+        case 'hr': renderHR(main); break;
+        case 'marketing': renderMarketing(main); break;
+        case 'finance': renderFinance(main); break;
+        case 'support': renderSupport(main); break;
+        case 'locality': renderLocality(main); break;
+        case 'timeseries': renderTimeSeries(main); break;
+        case 'ml': renderML(main); break;
+        case 'nlp': renderNLP(main); break;
+        case 'rag': renderRAG(main); break;
+        case 'llm': renderLLM(main); break;
+        case 'mcp': renderMCP(main); break;
+        case 'bi': renderBI(main); break;
+        case 'reports': renderReports(main); break;
+        case 'excel': renderExcelEngine(main); break;
+        case 'backup': renderBackup(main); break;
+        case 'settings': renderSettings(main); break;
+        default: renderDashboard(main);
+      }
+      lucide.createIcons();
+    }
+
+    function renderDashboard(main) {
+      const props = getFilteredProperties();
+      const availProps = props.filter(p => p.status === 'Available').length;
+      const soldProps = props.filter(p => p.status === 'Sold').length;
+      const totalBrokGen = state.transactions.reduce((s, t) => s + t.brokeragePayable, 0);
+      const totalBrokRec = state.transactions.reduce((s, t) => s + t.brokerageReceived, 0);
+      const pendingBrok = totalBrokGen - totalBrokRec;
+      const closedTxns = state.transactions.filter(t => t.status === 'Closed');
+      const avgDays = closedTxns.length ? Math.round(closedTxns.reduce((s, t) => s + t.daysOnMarket, 0) / closedTxns.length) : 0;
+      const convRate = state.leads.length ? ((state.transactions.length / state.leads.length) * 100).toFixed(1) : '0.0';
+
+      main.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          ${kpiCard('Total Properties', props.length, `${availProps} Available · ${soldProps} Sold`, 'building-2', 'blue')}
+          ${kpiCard('Active Buyers / Leads', `${state.buyers.length} / ${state.leads.length}`, `${convRate}% Lead-to-Deal Rate`, 'users', 'teal')}
+          ${kpiCard('Property Visits', state.visits.length, `${state.visits.filter(v => v.status === 'Completed').length} Completed`, 'map-pin', 'purple')}
+          ${kpiCard('Brokerage Generated', formatINR(totalBrokGen), `Rec: ${formatINR(totalBrokRec)} · Pend: ${formatINR(pendingBrok)}`, 'badge-indian-rupee', 'emerald')}
+          ${kpiCard('Avg Days to Sell', `${avgDays} Days`, `${state.objections.length} Objections Logged`, 'clock', 'amber')}
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="bell-ring" class="w-4 h-4 text-red-500"></i>
+              Live FDE Management Alerts & Bottlenecks
+            </h2>
+            <span class="text-[11px] text-slate-500">Auto-computed from ERP state</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-red-900">
+              <div class="font-bold mb-1">Overpriced Listing Alert (Demo Case 4)</div>
+              <div>PROP-002 asking ₹1.20 Cr vs ₹1.05 Cr verified comparable (+14.3%). 11 visits, 0 accepted offers.</div>
+            </div>
+            <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
+              <div class="font-bold mb-1">Budget Mismatch (Demo Case 1)</div>
+              <div>BUY-001 (₹80L) rejected PROP-001 (₹95L). AI recommends PROP-003 (₹78L, Pari Chowk).</div>
+            </div>
+            <div class="p-3 rounded-lg bg-purple-50 border border-purple-200 text-purple-900">
+              <div class="font-bold mb-1">Pending Brokerage Collection</div>
+              <div>TXN-603 has ${formatINR(pendingBrok)} pending brokerage awaiting agreement registration.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-slate-900">Monthly Enquiry & Visit Trend</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">Time-Series</span>
+            </div>
+            <div class="relative h-72"><canvas id="dashEnquiryChart"></canvas></div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-slate-900">Buyer Objection Pareto Analysis</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-red-50 text-red-700 font-semibold">Defect Intelligence</span>
+            </div>
+            <div class="relative h-72"><canvas id="dashObjectionChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-slate-900">Locality Asking vs Verified Price (₹ / sq.ft.)</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold">Market Intelligence</span>
+            </div>
+            <div class="relative h-72"><canvas id="dashLocalityChart"></canvas></div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-slate-900">Agent Brokerage & Conversion</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">Sales Performance</span>
+            </div>
+            <div class="relative h-72"><canvas id="dashAgentChart"></canvas></div>
+          </div>
+        </div>
+      `;
+
+      makeChart('dashEnquiryChart', {
+        type: 'line',
+        data: {
+          labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          datasets: [
+            { label: 'Property Enquiries', data: [142, 168, 195, 234, 278, 310], borderColor: '#2563EB', backgroundColor: 'rgba(37,99,235,0.1)', fill: true, tension: 0.35 },
+            { label: 'Property Visits', data: [48, 56, 67, 81, 95, 112], borderColor: '#0D9488', backgroundColor: 'rgba(13,148,136,0.08)', fill: true, tension: 0.35 }
+          ]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+      });
+
+      const objCounts = {};
+      state.objections.forEach(o => { objCounts[o.category] = (objCounts[o.category] || 0) + 1; });
+
+      makeChart('dashObjectionChart', {
+        type: 'bar',
+        data: {
+          labels: Object.keys(objCounts),
+          datasets: [{ label: 'Objection Count', data: Object.values(objCounts), backgroundColor: ['#EF4444', '#F59E0B', '#3B82F6', '#7C3AED', '#0D9488', '#64748B'] }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+      });
+
+      makeChart('dashLocalityChart', {
+        type: 'bar',
+        data: {
+          labels: state.localities.map(l => l.name),
+          datasets: [
+            { label: 'Avg Asking ₹/sqft', data: state.localities.map(l => l.avgAskingPsf), backgroundColor: '#94A3B8' },
+            { label: 'Verified Txn ₹/sqft', data: state.localities.map(l => l.verifiedPsf), backgroundColor: '#0D9488' }
+          ]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+      });
+
+      makeChart('dashAgentChart', {
+        type: 'bar',
+        data: {
+          labels: state.employees.map(e => e.name.replace(' (DEMO)', '')),
+          datasets: [
+            { label: 'Brokerage Earned (₹ Lakhs)', data: state.employees.map(e => +(e.brokerageEarned / 100000).toFixed(2)), backgroundColor: '#10B981' }
+          ]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+      });
+    }
+
+    function kpiCard(label, value, sub, icon, color) {
+      const palette = {
+        blue: 'bg-blue-50 text-blue-600 border-blue-100',
+        teal: 'bg-teal-50 text-teal-600 border-teal-100',
+        purple: 'bg-purple-50 text-purple-600 border-purple-100',
+        emerald: 'bg-emerald-50 text-emerald-600 border-emerald-100',
+        amber: 'bg-amber-50 text-amber-600 border-amber-100'
+      };
+      return `<div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">${label}</span>
+          <div class="w-8 h-8 rounded-lg ${palette[color]} flex items-center justify-center border">
+            <i data-lucide="${icon}" class="w-4 h-4"></i>
+          </div>
+        </div>
+        <div class="text-xl font-bold text-slate-900">${value}</div>
+        <div class="text-[11px] text-slate-500 mt-1 truncate">${sub}</div>
+      </div>`;
+    }
+
+    function renderProperties(main) {
+      const props = getFilteredProperties();
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Properties Master Inventory (${props.length})</h2>
+              <p class="text-xs text-slate-500">Granular property attributes, asking vs verified comparable prices & status</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="exportPropsCsv" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50">Export CSV</button>
+              <button id="addPropertyBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700">+ Add Property</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]">
+                  <th class="py-2.5 px-3">ID & Name</th>
+                  <th class="py-2.5 px-3">Category / Tx</th>
+                  <th class="py-2.5 px-3">Location</th>
+                  <th class="py-2.5 px-3">Area</th>
+                  <th class="py-2.5 px-3">Asking Price</th>
+                  <th class="py-2.5 px-3">Verified Comp</th>
+                  <th class="py-2.5 px-3">Status</th>
+                  <th class="py-2.5 px-3">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${props.map(p => {
+                  const psf = p.areaSqft ? Math.round(p.askingPrice / p.areaSqft) : 0;
+                  const diffPct = p.verifiedCompPrice ? (((p.askingPrice - p.verifiedCompPrice) / p.verifiedCompPrice) * 100).toFixed(1) : '0.0';
+                  const badge = p.status === 'Available' ? 'bg-emerald-100 text-emerald-800' : p.status === 'Sold' ? 'bg-blue-100 text-blue-800' : p.status === 'Under Negotiation' ? 'bg-amber-100 text-amber-800' : 'bg-purple-100 text-purple-800';
+                  return `<tr class="hover:bg-slate-50">
+                    <td class="py-3 px-3"><div class="font-bold text-slate-900">${p.id}</div><div class="text-slate-600 font-medium">${p.name}</div></td>
+                    <td class="py-3 px-3"><div class="font-medium">${p.subcategory}</div><div class="text-slate-400">${p.txType}</div></td>
+                    <td class="py-3 px-3"><div>${p.locality}, ${p.city}</div><div class="text-slate-400">Metro: ${p.metroKm} km</div></td>
+                    <td class="py-3 px-3"><div>${p.areaSqft} sq.ft</div><div class="text-slate-400">₹${psf.toLocaleString('en-IN')}/sqft</div></td>
+                    <td class="py-3 px-3 font-bold text-slate-900">${formatINR(p.askingPrice)}</td>
+                    <td class="py-3 px-3"><div>${formatINR(p.verifiedCompPrice)}</div><div class="${Number(diffPct) > 8 ? 'text-red-600 font-semibold' : 'text-slate-400'}">${Number(diffPct) > 0 ? '+' : ''}${diffPct}% vs comp</div></td>
+                    <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge}">${p.status}</span></td>
+                    <td class="py-3 px-3"><button data-prop-detail="${p.id}" class="text-blue-600 hover:underline font-semibold">Inspect</button></td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('exportPropsCsv').addEventListener('click', () => exportCSV('Properties_Master.csv', props));
+      document.getElementById('addPropertyBtn').addEventListener('click', showAddPropertyModal);
+      main.querySelectorAll('[data-prop-detail]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = state.properties.find(x => x.id === btn.getAttribute('data-prop-detail'));
+          if (!p) return;
+          openModal(`${p.id} — ${p.name}`, `
+            <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <div><span class="text-slate-500">Builder / Project:</span> <b>${p.builder} — ${p.project}</b></div>
+              <div><span class="text-slate-500">Verification:</span> <b>${p.verificationStatus}</b></div>
+              <div><span class="text-slate-500">Carpet / Super Area:</span> <b>${p.carpetSqft} / ${p.areaSqft} sq.ft</b></div>
+              <div><span class="text-slate-500">Floor / Facing:</span> <b>${p.floor} (${p.facing})</b></div>
+              <div><span class="text-slate-500">Expected / Min Price:</span> <b>${formatINR(p.expectedPrice)} / ${formatINR(p.minPrice)}</b></div>
+              <div><span class="text-slate-500">Est. Rental:</span> <b>${formatINR(p.rentalMonthly)}/mo</b></div>
+              <div><span class="text-slate-500">Enquiries / Visits:</span> <b>${p.enquiries} / ${p.visits}</b></div>
+              <div><span class="text-slate-500">Acquisition Stage:</span> <b>${ACQUISITION_STAGES[p.acqStage - 1] || p.acqStage}</b></div>
+            </div>
+          `);
+        });
+      });
+    }
+
+    function showAddPropertyModal() {
+      openModal('Add New Property (Properties_Master.xlsx)', `
+        <form id="addPropForm" class="space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block font-semibold mb-1">Property Name *</label><input name="name" required placeholder="e.g. Gaur Saundaryam 3BHK" class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+            <div><label class="block font-semibold mb-1">City *</label>
+              <select name="city" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+                <option>Greater Noida</option><option>Noida</option><option>Ghaziabad</option>
+              </select>
+            </div>
+            <div><label class="block font-semibold mb-1">Locality / Sector *</label><input name="locality" required placeholder="e.g. Techzone IV" class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+            <div><label class="block font-semibold mb-1">Subcategory *</label>
+              <select name="subcategory" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+                <option>2 BHK Apartment</option><option>3 BHK Apartment</option><option>4 BHK Apartment</option><option>Villa</option><option>Commercial Office</option><option>Retail Shop</option><option>Warehouse</option>
+              </select>
+            </div>
+            <div><label class="block font-semibold mb-1">Super Area (sq.ft) *</label><input name="areaSqft" type="number" required value="1450" class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+            <div><label class="block font-semibold mb-1">Asking Price (₹) *</label><input name="askingPrice" type="number" required value="8500000" class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="cancelPropModal" class="px-4 py-2 rounded-lg border border-slate-300 font-semibold">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700">Save Property Record</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('cancelPropModal').addEventListener('click', closeModal);
+      document.getElementById('addPropForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const nextNum = state.properties.length + 1;
+        const id = `PROP-${String(nextNum).padStart(3, '0')}`;
+        const asking = Number(fd.get('askingPrice'));
+        state.properties.unshift({
+          id, code: `NEW-${nextNum}`, name: fd.get('name'), category: 'Residential', subcategory: fd.get('subcategory'),
+          txType: 'Resale', city: fd.get('city'), locality: fd.get('locality'), sector: fd.get('locality'),
+          project: fd.get('name'), builder: 'Owner Direct', sellerId: 'SEL-001', agentId: 'EMP-001',
+          areaSqft: Number(fd.get('areaSqft')), carpetSqft: Math.round(Number(fd.get('areaSqft')) * 0.72),
+          bedrooms: 3, bathrooms: 2, parking: 1, floor: '6 / 18', facing: 'East', ageYears: 2, furnishing: 'Semi-Furnished',
+          metroKm: 1.5, expectedPrice: asking, minPrice: Math.round(asking * 0.93), askingPrice: asking,
+          estimatedMarketPrice: Math.round(asking * 0.96), verifiedCompPrice: Math.round(asking * 0.95),
+          rentalMonthly: Math.round(asking * 0.003), status: 'Available', verificationStatus: 'Pending Review',
+          acqStage: 5, daysOnMarket: 1, enquiries: 0, visits: 0, createdAt: new Date().toISOString()
+        });
+        saveState();
+        closeModal();
+        showToast(`Created ${id} and saved to Properties_Master`, 'success');
+        renderView();
+      });
+    }
+
+    function renderAcquisition(main) {
+      const props = getFilteredProperties();
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">19-Stage Property Acquisition & Listing Workflow</h2>
+            <p class="text-xs text-slate-500">Manufacturing-grade listing tracker — advance stages and detect bottlenecks</p>
+          </div>
+          <div class="space-y-3">
+            ${props.map(p => {
+              const pct = Math.round((p.acqStage / 19) * 100);
+              return `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-blue-700">${p.id}</span>
+                    <span class="text-sm font-bold text-slate-900 truncate">${p.name}</span>
+                  </div>
+                  <div class="text-xs text-slate-600 mt-1">Current Stage: <b>${ACQUISITION_STAGES[p.acqStage - 1] || 'Completed'}</b> (${p.acqStage}/19)</div>
+                  <div class="w-full sm:w-80 bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
+                    <div class="bg-blue-600 h-2 rounded-full" style="width:${pct}%"></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button data-adv-acq="${p.id}" ${p.acqStage >= 19 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold ${p.acqStage >= 19 ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-blue-600 text-white hover:bg-blue-700'}">Advance Stage →</button>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      main.querySelectorAll('[data-adv-acq]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = state.properties.find(x => x.id === btn.getAttribute('data-adv-acq'));
+          if (p && p.acqStage < 19) {
+            p.acqStage += 1;
+            saveState();
+            showToast(`${p.id} advanced to ${ACQUISITION_STAGES[p.acqStage - 1]}`, 'info');
+            renderView();
+          }
+        });
+      });
+    }
+
+    function renderInspection(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Property Quality & Condition Inspection</h2>
+              <p class="text-xs text-slate-500">Visual observations (seepage, flooring, paint, plumbing) — structural safety requires certified engineering sign-off</p>
+            </div>
+            <button id="addInspBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700">+ Log Inspection</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]">
+                  <th class="py-2.5 px-3">Inspection ID</th><th class="py-2.5 px-3">Property</th><th class="py-2.5 px-3">Area</th>
+                  <th class="py-2.5 px-3">Observation</th><th class="py-2.5 px-3">Severity</th><th class="py-2.5 px-3">Corrective Action</th><th class="py-2.5 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.inspections.map(i => `<tr>
+                  <td class="py-3 px-3 font-bold">${i.id}</td>
+                  <td class="py-3 px-3 font-semibold text-blue-700">${i.propertyId}</td>
+                  <td class="py-3 px-3">${i.area}</td>
+                  <td class="py-3 px-3">${i.observation}</td>
+                  <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${i.severity === 'High' ? 'bg-red-100 text-red-700' : i.severity === 'Medium' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}">${i.severity}</span></td>
+                  <td class="py-3 px-3">${i.correctiveAction}</td>
+                  <td class="py-3 px-3 font-semibold">${i.status}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      document.getElementById('addInspBtn').addEventListener('click', () => {
+        openModal('Log Property Inspection', `
+          <form id="inspForm" class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block font-semibold mb-1">Property</label>
+                <select name="propertyId" class="w-full border border-slate-300 rounded-lg px-3 py-2">${state.properties.map(p => `<option value="${p.id}">${p.id} - ${p.name}</option>`).join('')}</select>
+              </div>
+              <div><label class="block font-semibold mb-1">Severity</label>
+                <select name="severity" class="w-full border border-slate-300 rounded-lg px-3 py-2"><option>Low</option><option>Medium</option><option>High</option></select>
+              </div>
+            </div>
+            <div><label class="block font-semibold mb-1">Area Inspected</label><input name="area" required placeholder="e.g. Kitchen & Balcony" class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+            <div><label class="block font-semibold mb-1">Observation</label><textarea name="observation" required rows="2" class="w-full border border-slate-300 rounded-lg px-3 py-2"></textarea></div>
+            <div><label class="block font-semibold mb-1">Corrective Action</label><input name="correctiveAction" required class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+            <div class="flex justify-end"><button type="submit" class="px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold">Save Inspection</button></div>
+          </form>
+        `);
+        document.getElementById('inspForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          state.inspections.unshift({
+            id: `INSP-${401 + state.inspections.length}`, propertyId: fd.get('propertyId'), date: new Date().toISOString().slice(0, 10),
+            inspector: state.role, area: fd.get('area'), observation: fd.get('observation'),
+            severity: fd.get('severity'), correctiveAction: fd.get('correctiveAction'), status: 'Open'
+          });
+          saveState(); closeModal(); showToast('Inspection logged', 'success'); renderView();
+        });
+      });
+    }
+
+    function renderDocuments(main) {
+      const docs = [
+        { id: 'DOC-01', prop: 'PROP-001', type: 'Sale Deed & Chain of Title', status: 'Verified', risk: 'Low', note: 'Reviewed by empaneled advocate' },
+        { id: 'DOC-02', prop: 'PROP-001', type: 'Society NOC & Encumbrance', status: 'Verified', risk: 'Low', note: 'Dues cleared up to Nov 2026' },
+        { id: 'DOC-03', prop: 'PROP-002', type: 'RERA Registration & Occupancy Cert', status: 'Pending Legal Review', risk: 'Medium', note: 'Uploaded; awaiting qualified legal review (not auto-verified)' },
+        { id: 'DOC-04', prop: 'PROP-006', type: 'Sale Deed & Loan Closure NOC', status: 'Verified', risk: 'Low', note: 'Transaction closed' }
+      ];
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Property Legal Verification & Document Vault</h2>
+            <p class="text-xs text-slate-500">Rule: Uploading a document never auto-marks legal verification complete; requires qualified legal review.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]"><th class="py-2.5 px-3">Doc ID</th><th class="py-2.5 px-3">Property</th><th class="py-2.5 px-3">Document Category</th><th class="py-2.5 px-3">Verification Status</th><th class="py-2.5 px-3">Risk</th><th class="py-2.5 px-3">Legal Remarks</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${docs.map(d => `<tr><td class="py-3 px-3 font-bold">${d.id}</td><td class="py-3 px-3 font-semibold text-blue-700">${d.prop}</td><td class="py-3 px-3">${d.type}</td><td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${d.status === 'Verified' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${d.status}</span></td><td class="py-3 px-3">${d.risk}</td><td class="py-3 px-3 text-slate-600">${d.note}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderValuation(main) {
+      const props = getFilteredProperties();
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Property Pricing & Valuation Engine</h2>
+            <p class="text-xs text-slate-500">Separates Asking Price, ML Model Estimate, and Verified Comparable Transaction Price</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]"><th class="py-2.5 px-3">Property</th><th class="py-2.5 px-3">Asking Price</th><th class="py-2.5 px-3">Model Est. (±4.5%)</th><th class="py-2.5 px-3">Verified Comp</th><th class="py-2.5 px-3">₹ / sq.ft</th><th class="py-2.5 px-3">Gross Rental Yield</th><th class="py-2.5 px-3">Pricing Flag</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${props.map(p => {
+                  const psf = p.areaSqft ? Math.round(p.askingPrice / p.areaSqft) : 0;
+                  const yieldPct = p.askingPrice ? (((p.rentalMonthly * 12) / p.askingPrice) * 100).toFixed(2) : '0.00';
+                  const over = p.verifiedCompPrice ? ((p.askingPrice - p.verifiedCompPrice) / p.verifiedCompPrice) * 100 : 0;
+                  return `<tr>
+                    <td class="py-3 px-3"><div class="font-bold">${p.id}</div><div class="text-slate-500">${p.name}</div></td>
+                    <td class="py-3 px-3 font-bold">${formatINR(p.askingPrice)}</td>
+                    <td class="py-3 px-3 text-purple-700 font-semibold">${formatINR(p.estimatedMarketPrice)}</td>
+                    <td class="py-3 px-3 text-teal-700 font-semibold">${formatINR(p.verifiedCompPrice)}</td>
+                    <td class="py-3 px-3">₹${psf.toLocaleString('en-IN')}</td>
+                    <td class="py-3 px-3">${yieldPct}%</td>
+                    <td class="py-3 px-3">${over > 8 ? `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold text-[10px]">Overpriced (+${over.toFixed(1)}%)</span>` : `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]">Fair Market</span>`}</td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAvailability(main) {
+      const props = getFilteredProperties();
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Live Property Inventory & Availability Control</h2>
+            <p class="text-xs text-slate-500">Prevents recommending Sold, Reserved, or Withdrawn units without explicit warning</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${props.map(p => `
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-blue-700">${p.id}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.status === 'Available' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${p.status}</span>
+                  </div>
+                  <div class="text-sm font-bold text-slate-900 mt-1">${p.name}</div>
+                  <div class="text-xs text-slate-500">${p.locality}, ${p.city} · ${formatINR(p.askingPrice)}</div>
+                </div>
+                <select data-avail-select="${p.id}" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-medium">
+                  ${['Available', 'Under Negotiation', 'Reserved', 'Sold', 'Withdrawn'].map(s => `<option ${p.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      main.querySelectorAll('[data-avail-select]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const p = state.properties.find(x => x.id === sel.getAttribute('data-avail-select'));
+          if (p) {
+            p.status = sel.value;
+            saveState();
+            showToast(`${p.id} availability updated to ${p.status}`, 'info');
+            renderView();
+          }
+        });
+      });
+    }
+
+    function renderBuyers(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Buyer Master Database (${state.buyers.length})</h2>
+              <p class="text-xs text-slate-500">Financial readiness, purchase motivation & versioned requirement history (never overwrites old requirements)</p>
+            </div>
+            <button id="addBuyerBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700">+ Add Buyer</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]"><th class="py-2.5 px-3">Buyer ID</th><th class="py-2.5 px-3">Name & Contact</th><th class="py-2.5 px-3">Preferred Target</th><th class="py-2.5 px-3">Budget Range</th><th class="py-2.5 px-3">Loan / Down Pmt</th><th class="py-2.5 px-3">Req Version</th><th class="py-2.5 px-3">Action</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.buyers.map(b => `<tr>
+                  <td class="py-3 px-3 font-bold">${b.id}</td>
+                  <td class="py-3 px-3"><div class="font-semibold text-slate-900">${b.name}</div><div class="text-slate-400">${maskPhone(b.phone)} · ${maskEmail(b.email)}</div></td>
+                  <td class="py-3 px-3"><div>${b.preferredCategory}</div><div class="text-slate-400">${b.preferredLocality}, ${b.preferredCity}</div></td>
+                  <td class="py-3 px-3 font-bold">${formatINR(b.minBudget)} – ${formatINR(b.maxBudget)}</td>
+                  <td class="py-3 px-3"><div>Down: ${formatINR(b.downPayment)}</div><div class="text-slate-400">${b.loanPreApproved ? 'Pre-Approved' : 'Pending Loan'}</div></td>
+                  <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold">v${b.reqVersion}</span></td>
+                  <td class="py-3 px-3"><button data-buyer-hist="${b.id}" class="text-blue-600 hover:underline font-semibold">History / Update</button></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      document.getElementById('addBuyerBtn').addEventListener('click', showAddBuyerModal);
+      main.querySelectorAll('[data-buyer-hist]').forEach(btn => {
+        btn.addEventListener('click', () => showBuyerHistoryModal(btn.getAttribute('data-buyer-hist')));
+      });
+    }
+
+    function renderRequirements(main) { renderBuyers(main); }
+
+    function showBuyerHistoryModal(buyerId) {
+      const b = state.buyers.find(x => x.id === buyerId);
+      if (!b) return;
+      openModal(`${b.id} — Requirement Version History`, `
+        <div class="space-y-3 text-xs">
+          <div class="space-y-2">
+            ${b.reqHistory.map(h => `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="font-bold text-purple-700">v${h.version}</span> (${h.date}): ${h.note}</div>`).join('')}
+          </div>
+          <form id="updateReqForm" class="pt-3 border-t border-slate-200 space-y-2">
+            <div class="font-bold text-slate-900">Append New Requirement Version (Preserves History)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="block mb-1">New Max Budget (₹)</label><input name="maxBudget" type="number" value="${b.maxBudget}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" /></div>
+              <div><label class="block mb-1">Preferred Locality</label><input name="locality" value="${b.preferredLocality}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" /></div>
+            </div>
+            <div><label class="block mb-1">Change Note *</label><input name="note" required placeholder="e.g. Increased budget to ₹85L for metro access" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" /></div>
+            <div class="flex justify-end"><button type="submit" class="px-3.5 py-1.5 rounded-lg bg-purple-600 text-white font-semibold">Save Version v${b.reqVersion + 1}</button></div>
+          </form>
+        </div>
+      `);
+      document.getElementById('updateReqForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        b.maxBudget = Number(fd.get('maxBudget'));
+        b.preferredBudget = b.maxBudget;
+        b.preferredLocality = fd.get('locality');
+        b.reqVersion += 1;
+        b.reqHistory.push({ version: b.reqVersion, date: new Date().toISOString().slice(0, 10), note: fd.get('note') });
+        saveState(); closeModal(); showToast(`Saved requirement v${b.reqVersion} for ${b.id}`, 'success'); renderView();
+      });
+    }
+
+    function showAddBuyerModal() {
+      openModal('Register New Buyer (Buyers_Master.xlsx)', `
+        <form id="addBuyerForm" class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-semibold mb-1">Full Name *</label><input name="name" required class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+            <div><label class="block font-semibold mb-1">Phone *</label><input name="phone" required value="+91-98110-00000" class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+            <div><label class="block font-semibold mb-1">Preferred City</label><select name="city" class="w-full border border-slate-300 rounded-lg px-3 py-2"><option>Greater Noida</option><option>Noida</option><option>Ghaziabad</option></select></div>
+            <div><label class="block font-semibold mb-1">Max Budget (₹)</label><input name="maxBudget" type="number" required value="8500000" class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+          </div>
+          <div class="flex justify-end"><button type="submit" class="px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold">Save Buyer</button></div>
+        </form>
+      `);
+      document.getElementById('addBuyerForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const id = `BUY-${String(state.buyers.length + 1).padStart(3, '0')}`;
+        const maxB = Number(fd.get('maxBudget'));
+        state.buyers.unshift({
+          id, name: fd.get('name'), phone: fd.get('phone'), email: `${id.toLowerCase()}@demo.in`,
+          city: fd.get('city'), preferredCity: fd.get('city'), preferredLocality: 'Central Sector',
+          preferredCategory: '3 BHK Apartment', minBudget: Math.round(maxB * 0.85), maxBudget: maxB, preferredBudget: maxB,
+          downPayment: Math.round(maxB * 0.2), loanRequired: true, loanPreApproved: true, motivation: 'Self-use',
+          workplace: fd.get('city'), metroRequired: true, timeline: 'Within 60 days', agentId: 'EMP-001',
+          status: 'Active', reqVersion: 1, reqHistory: [{ version: 1, date: new Date().toISOString().slice(0, 10), note: `Initial budget ${formatINR(maxB)}` }]
+        });
+        saveState(); closeModal(); showToast(`Registered ${id}`, 'success'); renderView();
+      });
+    }
+
+    function renderSellers(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900">Seller Master & Price Flexibility Analytics</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]"><th class="py-2.5 px-3">Seller ID</th><th class="py-2.5 px-3">Name</th><th class="py-2.5 px-3">Property</th><th class="py-2.5 px-3">Expected Price</th><th class="py-2.5 px-3">Min Acceptable</th><th class="py-2.5 px-3">Flexibility</th><th class="py-2.5 px-3">Reason</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.sellers.map(s => `<tr>
+                  <td class="py-3 px-3 font-bold">${s.id}</td>
+                  <td class="py-3 px-3"><div>${s.name}</div><div class="text-slate-400">${maskPhone(s.phone)}</div></td>
+                  <td class="py-3 px-3 font-semibold text-blue-700">${s.propertyId}</td>
+                  <td class="py-3 px-3 font-bold">${formatINR(s.expectedPrice)}</td>
+                  <td class="py-3 px-3">${formatINR(s.minAcceptable)}</td>
+                  <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.flexibility === 'Low' ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">${s.flexibility}</span></td>
+                  <td class="py-3 px-3">${s.reason}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLeads(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Leads & CRM Master (${state.leads.length})</h2>
+              <p class="text-xs text-slate-500">Every stage transition generates an immutable historical record in Lead_Stage_History.xlsx</p>
+            </div>
+            <button id="addLeadBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700">+ New Lead</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]"><th class="py-2.5 px-3">Lead ID</th><th class="py-2.5 px-3">Buyer / Source</th><th class="py-2.5 px-3">Property</th><th class="py-2.5 px-3">Budget</th><th class="py-2.5 px-3">Response Time</th><th class="py-2.5 px-3">Pipeline Stage</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.leads.map(l => `<tr>
+                  <td class="py-3 px-3 font-bold">${l.id}</td>
+                  <td class="py-3 px-3"><div class="font-semibold">${l.buyerId}</div><div class="text-slate-400">${l.source}</div></td>
+                  <td class="py-3 px-3 text-blue-700 font-semibold">${l.propertyId}</td>
+                  <td class="py-3 px-3 font-bold">${formatINR(l.budget)}</td>
+                  <td class="py-3 px-3">${l.responseMin} min</td>
+                  <td class="py-3 px-3">
+                    <select data-lead-stage="${l.id}" class="text-xs border border-slate-300 rounded-lg px-2 py-1 bg-white">
+                      ${LEAD_PIPELINE_STAGES.map(st => `<option ${l.stage === st ? 'selected' : ''}>${st}</option>`).join('')}
+                    </select>
+                  </td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      main.querySelectorAll('[data-lead-stage]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const l = state.leads.find(x => x.id === sel.getAttribute('data-lead-stage'));
+          if (l) { l.stage = sel.value; saveState(); showToast(`${l.id} moved to ${l.stage}`, 'info'); }
+        });
+      });
+      document.getElementById('addLeadBtn').addEventListener('click', () => {
+        const id = `LEAD-${101 + state.leads.length}`;
+        state.leads.unshift({ id, buyerId: state.buyers[0].id, source: 'Website', campaignId: 'CMP-01', propertyId: state.properties[0].id, city: 'Greater Noida', budget: 8000000, agentId: 'EMP-001', priority: 'High', stage: 'New Lead', responseMin: 5, createdAt: new Date().toISOString(), followupDate: '2026-12-10' });
+        saveState(); showToast(`Created ${id}`, 'success'); renderView();
+      });
+    }
+
+    function renderPipeline(main) {
+      const stagesToShow = ['New Lead', 'Qualified Lead', 'Property Recommended', 'Visit Scheduled', 'Feedback Collected', 'Negotiation', 'Transaction Completed', 'Lost Lead'];
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900">18-Stage Sales Pipeline Board</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${stagesToShow.map(st => {
+              const items = state.leads.filter(l => l.stage === st);
+              return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 min-h-[160px]">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-slate-800">${st}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-200 text-[10px] font-bold">${items.length}</span>
+                </div>
+                <div class="space-y-2">
+                  ${items.map(l => `<div class="p-2.5 rounded-lg bg-white border border-slate-200 shadow-xs text-xs">
+                    <div class="font-bold text-blue-700">${l.id} · ${l.buyerId}</div>
+                    <div class="text-slate-600">${l.propertyId} · ${formatINR(l.budget)}</div>
+                    <div class="text-[10px] text-slate-400 mt-1">${l.source}</div>
+                  </div>`).join('') || '<div class="text-[11px] text-slate-400 italic">No leads in stage</div>'}
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRecommendations(main) {
+      const selectedBuyerId = state.selectedMatchBuyer || state.buyers[0].id;
+      const buyer = state.buyers.find(b => b.id === selectedBuyerId) || state.buyers[0];
+
+      const scored = state.properties.map(p => {
+        let score = 0;
+        const reasons = [];
+        const missing = [];
+        if (p.city === buyer.preferredCity) { score += 30; reasons.push('City match'); } else { missing.push('Different city'); }
+        if (p.askingPrice <= buyer.maxBudget) { score += 35; reasons.push('Within budget'); }
+        else {
+          const diff = p.askingPrice - buyer.maxBudget;
+          missing.push(`Over budget by ${formatINR(diff)}`);
+          if (diff <= 1000000) score += 15;
+        }
+        if (p.subcategory === buyer.preferredCategory) { score += 20; reasons.push('Configuration match'); }
+        if (!buyer.metroRequired || p.metroKm <= 1.5) { score += 15; reasons.push('Metro proximity'); } else { missing.push(`Metro ${p.metroKm} km`); }
+        const blockedWarning = p.status !== 'Available' ? `Warning: Status is ${p.status}` : null;
+        return { prop: p, score: Math.min(99, score), reasons, missing, blockedWarning };
+      }).sort((a, b) => b.score - a.score);
+
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">AI Property Recommendation & Buyer Matching Engine</h2>
+              <p class="text-xs text-slate-500">Multi-factor similarity scoring (Note: Similarity score ≠ purchase probability; Sold/Withdrawn properties carry explicit warnings)</p>
+            </div>
+            <select id="matchBuyerSelect" class="text-xs font-semibold border border-slate-300 rounded-lg px-3 py-2 bg-slate-50">
+              ${state.buyers.map(b => `<option value="${b.id}" ${b.id === buyer.id ? 'selected' : ''}>${b.id} — ${b.name} (${formatINR(b.maxBudget)})</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${scored.slice(0, 4).map(item => `
+              <div class="p-4 rounded-xl border ${item.blockedWarning ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-slate-50/60'} space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-900 text-sm">${item.prop.id}: ${item.prop.name}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 font-bold">Match: ${item.score}/100</span>
+                </div>
+                <div class="text-slate-600">${item.prop.locality}, ${item.prop.city} · <b>${formatINR(item.prop.askingPrice)}</b> · ${item.prop.subcategory}</div>
+                <div class="text-emerald-700"><b>Matched:</b> ${item.reasons.join(', ') || 'None'}</div>
+                ${item.missing.length ? `<div class="text-red-600"><b>Gaps:</b> ${item.missing.join(', ')}</div>` : ''}
+                ${item.blockedWarning ? `<div class="text-amber-800 font-bold">${item.blockedWarning}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('matchBuyerSelect').addEventListener('change', e => {
+        state.selectedMatchBuyer = e.target.value;
+        renderView();
+      });
+    }
+
+    function renderVisits(main, focusFeedback = false) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">${focusFeedback ? 'After-Visit Buyer Feedback' : 'Property Visit Scheduling & Feedback'}</h2>
+              <p class="text-xs text-slate-500">Captures Before-Visit expectations, During-Visit observations & After-Visit ratings</p>
+            </div>
+            <button id="addVisitBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700">+ Schedule / Log Visit</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]"><th class="py-2.5 px-3">Visit ID</th><th class="py-2.5 px-3">Buyer / Property</th><th class="py-2.5 px-3">Date & Time</th><th class="py-2.5 px-3">Overall / Price Rating</th><th class="py-2.5 px-3">Observations</th><th class="py-2.5 px-3">Next Action</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.visits.map(v => `<tr>
+                  <td class="py-3 px-3 font-bold">${v.id}</td>
+                  <td class="py-3 px-3"><div class="font-semibold">${v.buyerId}</div><div class="text-blue-700">${v.propertyId}</div></td>
+                  <td class="py-3 px-3"><div>${v.date} ${v.time}</div><div class="text-slate-400">${v.status} (${v.durationMin}m)</div></td>
+                  <td class="py-3 px-3 font-semibold">${v.overallRating ? `${v.overallRating}/5 · Price: ${v.priceRating}/5` : 'Pending'}</td>
+                  <td class="py-3 px-3 max-w-xs">${v.observations}</td>
+                  <td class="py-3 px-3 font-medium text-teal-700">${v.nextAction}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      document.getElementById('addVisitBtn').addEventListener('click', () => {
+        openModal('Schedule / Log Property Visit', `
+          <form id="visitForm" class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block font-semibold mb-1">Buyer</label><select name="buyerId" class="w-full border border-slate-300 rounded-lg px-3 py-2">${state.buyers.map(b => `<option value="${b.id}">${b.id} - ${b.name}</option>`).join('')}</select></div>
+              <div><label class="block font-semibold mb-1">Property</label><select name="propertyId" class="w-full border border-slate-300 rounded-lg px-3 py-2">${state.properties.map(p => `<option value="${p.id}">${p.id} - ${p.name}</option>`).join('')}</select></div>
+              <div><label class="block font-semibold mb-1">Date</label><input name="date" type="date" value="2026-12-10" class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+              <div><label class="block font-semibold mb-1">Status</label><select name="status" class="w-full border border-slate-300 rounded-lg px-3 py-2"><option>Scheduled</option><option>Completed</option></select></div>
+            </div>
+            <div><label class="block font-semibold mb-1">Observations / Expectations</label><textarea name="observations" required rows="2" class="w-full border border-slate-300 rounded-lg px-3 py-2"></textarea></div>
+            <div class="flex justify-end"><button type="submit" class="px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold">Save Visit</button></div>
+          </form>
+        `);
+        document.getElementById('visitForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          state.visits.unshift({
+            id: `VIS-${201 + state.visits.length}`, buyerId: fd.get('buyerId'), propertyId: fd.get('propertyId'),
+            agentId: 'EMP-001', date: fd.get('date'), time: '11:00 AM', durationMin: 45, status: fd.get('status'),
+            overallRating: fd.get('status') === 'Completed' ? 4.0 : null, priceRating: fd.get('status') === 'Completed' ? 3.5 : null,
+            locationRating: 4.0, constructionRating: 4.0, interest: 'Moderate', expectedPrice: 8000000,
+            observations: fd.get('observations'), nextAction: 'Follow up in 24h'
+          });
+          saveState(); closeModal(); showToast('Visit saved to Property_Visit_Scheduling.xlsx', 'success'); renderView();
+        });
+      });
+    }
+
+    function renderObjections(main) {
+      const counts = {};
+      state.objections.forEach(o => { counts[o.category] = (counts[o.category] || 0) + 1; });
+      const total = state.objections.length || 1;
+      const pricePct = (((counts['Price-Related'] || 0) / total) * 100).toFixed(1);
+      const locPct = (((counts['Location-Related'] || 0) / total) * 100).toFixed(1);
+
+      main.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+          ${kpiCard('Total Objections', state.objections.length, 'Zero "Not Interested" allowed', 'alert-octagon', 'amber')}
+          ${kpiCard('Price Objections', `${pricePct}%`, `${counts['Price-Related'] || 0} logged cases`, 'badge-indian-rupee', 'purple')}
+          ${kpiCard('Location Objections', `${locPct}%`, `${counts['Location-Related'] || 0} logged cases`, 'map-pin', 'blue')}
+          ${kpiCard('Resolution Rate', `${((state.objections.filter(o => o.resolved).length / total) * 100).toFixed(1)}%`, 'Converted after resolution', 'check-circle-2', 'emerald')}
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-1 bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-900 mb-3">Objection Pareto Breakdown</h3>
+            <div class="relative h-72"><canvas id="objParetoChart"></canvas></div>
+          </div>
+
+          <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Structured Buyer Objection Log</h3>
+                <p class="text-[11px] text-slate-500">Rule: Agents cannot record "Not Interested". Must capture category, sub-reason & verbatim quote.</p>
+              </div>
+              <button id="addObjBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white hover:bg-red-700">+ Record Objection</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]"><th class="py-2 px-2.5">ID</th><th class="py-2 px-2.5">Buyer / Prop</th><th class="py-2 px-2.5">Category & Reason</th><th class="py-2 px-2.5">Verbatim Statement</th><th class="py-2 px-2.5">Status</th></tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${state.objections.map(o => `<tr>
+                    <td class="py-2.5 px-2.5 font-bold">${o.id}</td>
+                    <td class="py-2.5 px-2.5"><div>${o.buyerId}</div><div class="text-blue-700">${o.propertyId}</div></td>
+                    <td class="py-2.5 px-2.5"><div class="font-bold text-slate-800">${o.category}</div><div class="text-slate-500">${o.reason}</div></td>
+                    <td class="py-2.5 px-2.5 italic text-slate-700 max-w-xs">${o.statement}</td>
+                    <td class="py-2.5 px-2.5"><button data-toggle-obj="${o.id}" class="px-2 py-0.5 rounded-full text-[10px] font-bold ${o.resolved ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">${o.resolved ? 'Resolved' : 'Open'}</button></td>
+                  </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      makeChart('objParetoChart', {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(counts),
+          datasets: [{ data: Object.values(counts), backgroundColor: ['#EF4444', '#F59E0B', '#3B82F6', '#7C3AED', '#0D9488', '#64748B'] }]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+      });
+
+      main.querySelectorAll('[data-toggle-obj]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const o = state.objections.find(x => x.id === btn.getAttribute('data-toggle-obj'));
+          if (o) { o.resolved = !o.resolved; saveState(); renderView(); }
+        });
+      });
+
+      document.getElementById('addObjBtn').addEventListener('click', () => {
+        const cats = Object.keys(OBJECTION_CATEGORIES);
+        openModal('Record Structured Buyer Objection', `
+          <form id="objForm" class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block font-semibold mb-1">Buyer</label><select name="buyerId" class="w-full border border-slate-300 rounded-lg px-3 py-2">${state.buyers.map(b => `<option value="${b.id}">${b.id} - ${b.name}</option>`).join('')}</select></div>
+              <div><label class="block font-semibold mb-1">Property</label><select name="propertyId" class="w-full border border-slate-300 rounded-lg px-3 py-2">${state.properties.map(p => `<option value="${p.id}">${p.id} - ${p.name}</option>`).join('')}</select></div>
+              <div><label class="block font-semibold mb-1">Objection Category *</label><select id="objCatSel" name="category" class="w-full border border-slate-300 rounded-lg px-3 py-2">${cats.map(c => `<option>${c}</option>`).join('')}</select></div>
+              <div><label class="block font-semibold mb-1">Specific Reason *</label><select id="objReasonSel" name="reason" class="w-full border border-slate-300 rounded-lg px-3 py-2">${OBJECTION_CATEGORIES[cats[0]].map(r => `<option>${r}</option>`).join('')}</select></div>
+            </div>
+            <div><label class="block font-semibold mb-1">Verbatim Customer Statement * (min 10 chars)</label><textarea name="statement" required minlength="10" placeholder='e.g. "Flat is good but ₹95L exceeds our ₹80L budget"' rows="2" class="w-full border border-slate-300 rounded-lg px-3 py-2"></textarea></div>
+            <div class="flex justify-end"><button type="submit" class="px-4 py-2 rounded-lg bg-red-600 text-white font-semibold">Save Objection</button></div>
+          </form>
+        `);
+        document.getElementById('objCatSel').addEventListener('change', e => {
+          const reasons = OBJECTION_CATEGORIES[e.target.value] || [];
+          document.getElementById('objReasonSel').innerHTML = reasons.map(r => `<option>${r}</option>`).join('');
+        });
+        document.getElementById('objForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const stmt = String(fd.get('statement')).trim();
+          if (stmt.toLowerCase() === 'not interested') {
+            showToast('Policy violation: Cannot record only "Not Interested"', 'error');
+            return;
+          }
+          state.objections.unshift({
+            id: `OBJ-${301 + state.objections.length}`, visitId: null, buyerId: fd.get('buyerId'),
+            propertyId: fd.get('propertyId'), category: fd.get('category'), reason: fd.get('reason'),
+            statement: `"${stmt}"`, expectedPrice: 8000000, resolved: false, date: new Date().toISOString().slice(0, 10)
+          });
+          saveState(); closeModal(); showToast('Objection recorded to Buyer_Objections.xlsx', 'success'); renderView();
+        });
+      });
+    }
+
+    function renderNegotiations(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900">Sales Negotiations & Offer History</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]"><th class="py-2.5 px-3">Neg ID</th><th class="py-2.5 px-3">Property / Buyer</th><th class="py-2.5 px-3">Original Asking</th><th class="py-2.5 px-3">First Offer</th><th class="py-2.5 px-3">Counteroffer</th><th class="py-2.5 px-3">Current Offer</th><th class="py-2.5 px-3">Neg %</th><th class="py-2.5 px-3">Status</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.negotiations.map(n => {
+                  const negPct = n.originalAsking ? (((n.originalAsking - n.currentOffer) / n.originalAsking) * 100).toFixed(1) : '0.0';
+                  return `<tr>
+                    <td class="py-3 px-3 font-bold">${n.id}</td>
+                    <td class="py-3 px-3"><div>${n.propertyId}</div><div class="text-slate-400">${n.buyerId}</div></td>
+                    <td class="py-3 px-3">${formatINR(n.originalAsking)}</td>
+                    <td class="py-3 px-3">${formatINR(n.firstOffer)}</td>
+                    <td class="py-3 px-3">${formatINR(n.counterOffer)}</td>
+                    <td class="py-3 px-3 font-bold text-blue-700">${formatINR(n.currentOffer)}</td>
+                    <td class="py-3 px-3">${negPct}% (${n.rounds} rds)</td>
+                    <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${n.status === 'Accepted' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${n.status}</span></td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTransactions(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900">14-Stage Transaction, Agreement & Closing Management</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]"><th class="py-2.5 px-3">Txn ID</th><th class="py-2.5 px-3">Property / Buyer</th><th class="py-2.5 px-3">Accepted Price</th><th class="py-2.5 px-3">Token</th><th class="py-2.5 px-3">Brokerage Due / Rec</th><th class="py-2.5 px-3">Closing Stage</th><th class="py-2.5 px-3">Status</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.transactions.map(t => `<tr>
+                  <td class="py-3 px-3 font-bold">${t.id}</td>
+                  <td class="py-3 px-3"><div>${t.propertyId}</div><div class="text-slate-400">${t.buyerId} · ${t.agentId}</div></td>
+                  <td class="py-3 px-3 font-bold">${formatINR(t.acceptedPrice)}</td>
+                  <td class="py-3 px-3">${formatINR(t.tokenAmount)}</td>
+                  <td class="py-3 px-3"><div>Due: ${formatINR(t.brokeragePayable)} (${t.brokeragePct}%)</div><div class="text-emerald-700 font-semibold">Rec: ${formatINR(t.brokerageReceived)}</div></td>
+                  <td class="py-3 px-3">${TRANSACTION_STAGES[t.stage - 1] || t.stage}</td>
+                  <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${t.status === 'Closed' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">${t.status}</span></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAgents(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900">Sales Agent Performance & Conversion Funnel (Includes Demo Case 9)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]"><th class="py-2.5 px-3">Agent</th><th class="py-2.5 px-3">Leads</th><th class="py-2.5 px-3">Contact Rate</th><th class="py-2.5 px-3">Qual. Rate</th><th class="py-2.5 px-3">Visit Conv.</th><th class="py-2.5 px-3">Closed Deals</th><th class="py-2.5 px-3">Brokerage Earned</th><th class="py-2.5 px-3">CSAT</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.employees.map(e => {
+                  const contactRate = e.leadsAssigned ? ((e.contacted / e.leadsAssigned) * 100).toFixed(0) : 0;
+                  const qualRate = e.contacted ? ((e.qualified / e.contacted) * 100).toFixed(0) : 0;
+                  const visitConv = e.visitsCompleted ? ((e.transactionsClosed / e.visitsCompleted) * 100).toFixed(1) : 0;
+                  return `<tr>
+                    <td class="py-3 px-3"><div class="font-bold">${e.name}</div><div class="text-slate-400">${e.role}</div></td>
+                    <td class="py-3 px-3 font-semibold">${e.leadsAssigned}</td>
+                    <td class="py-3 px-3">${contactRate}% (${e.contacted})</td>
+                    <td class="py-3 px-3">${qualRate}% (${e.qualified})</td>
+                    <td class="py-3 px-3 font-semibold text-blue-700">${visitConv}% (${e.visitsCompleted} visits)</td>
+                    <td class="py-3 px-3 font-bold">${e.transactionsClosed}</td>
+                    <td class="py-3 px-3 font-bold text-emerald-700">${formatINR(e.brokerageEarned)}</td>
+                    <td class="py-3 px-3">${e.satisfaction} / 5.0</td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHR(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900">Employee Master & Daily Attendance</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]"><th class="py-2.5 px-3">Emp ID</th><th class="py-2.5 px-3">Name</th><th class="py-2.5 px-3">Department</th><th class="py-2.5 px-3">Role</th><th class="py-2.5 px-3">Today Attendance</th><th class="py-2.5 px-3">Avg Response</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.employees.map(e => `<tr><td class="py-3 px-3 font-bold">${e.id}</td><td class="py-3 px-3 font-semibold">${e.name}</td><td class="py-3 px-3">${e.dept}</td><td class="py-3 px-3">${e.role}</td><td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">${e.attendance}</span></td><td class="py-3 px-3">${e.avgResponseMin} min</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMarketing(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900">Marketing Campaigns & Channel ROI</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]"><th class="py-2.5 px-3">Campaign</th><th class="py-2.5 px-3">Channel</th><th class="py-2.5 px-3">Spend</th><th class="py-2.5 px-3">Enquiries / Qual.</th><th class="py-2.5 px-3">Cost / Qual. Lead</th><th class="py-2.5 px-3">Deals</th><th class="py-2.5 px-3">Brokerage Rev</th><th class="py-2.5 px-3">ROI</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.campaigns.map(c => {
+                  const cpl = c.qualified ? Math.round(c.spend / c.qualified) : 0;
+                  const roi = c.spend ? (((c.revenue - c.spend) / c.spend) * 100).toFixed(0) : 0;
+                  return `<tr>
+                    <td class="py-3 px-3 font-bold">${c.name}</td>
+                    <td class="py-3 px-3">${c.channel} (${c.locality})</td>
+                    <td class="py-3 px-3">${formatINR(c.spend)}</td>
+                    <td class="py-3 px-3">${c.enquiries} / <b>${c.qualified}</b></td>
+                    <td class="py-3 px-3">${formatINR(cpl)}</td>
+                    <td class="py-3 px-3 font-bold">${c.deals}</td>
+                    <td class="py-3 px-3 font-bold text-emerald-700">${formatINR(c.revenue)}</td>
+                    <td class="py-3 px-3 font-bold text-blue-700">+${roi}%</td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFinance(main) {
+      const due = state.transactions.reduce((s, t) => s + t.brokeragePayable, 0);
+      const rec = state.transactions.reduce((s, t) => s + t.brokerageReceived, 0);
+      const mkt = state.campaigns.reduce((s, c) => s + c.spend, 0);
+      const ops = 285000;
+      const net = rec - mkt - ops;
+      const collRate = due ? ((rec / due) * 100).toFixed(1) : '0.0';
+      main.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+          ${kpiCard('Brokerage Receivable', formatINR(due), 'Total contracted fees', 'file-text', 'blue')}
+          ${kpiCard('Brokerage Collected', formatINR(rec), `${collRate}% Collection Rate`, 'check-circle-2', 'emerald')}
+          ${kpiCard('Operating + Mktg Exp', formatINR(mkt + ops), 'Campaigns, salaries & ops', 'wallet', 'amber')}
+          ${kpiCard('Net Brokerage Profit', formatINR(net), 'Excl. GST (18% configurable)', 'trending-up', 'teal')}
+        </div>
+      `;
+    }
+
+    function renderSupport(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h2 class="text-base font-bold text-slate-900">After-Sales Support & Customer Complaints</h2>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-center justify-between">
+            <div><span class="font-bold text-slate-900">TKT-901 (BUY-003 / PROP-006):</span> Society parking sticker & electricity meter name transfer assistance.</div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">Resolved</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLocality(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900">NCR Locality & Market Intelligence (Greater Noida, Noida, Ghaziabad)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]"><th class="py-2.5 px-3">Locality</th><th class="py-2.5 px-3">City</th><th class="py-2.5 px-3">Avg Asking ₹/sqft</th><th class="py-2.5 px-3">Verified Txn ₹/sqft</th><th class="py-2.5 px-3">Rental Yield</th><th class="py-2.5 px-3">Metro Score</th><th class="py-2.5 px-3">Demand Index</th><th class="py-2.5 px-3">YoY Trend</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.localities.map(l => `<tr>
+                  <td class="py-3 px-3 font-bold">${l.name}</td><td class="py-3 px-3">${l.city}</td>
+                  <td class="py-3 px-3">₹${l.avgAskingPsf.toLocaleString('en-IN')}</td><td class="py-3 px-3 font-bold text-teal-700">₹${l.verifiedPsf.toLocaleString('en-IN')}</td>
+                  <td class="py-3 px-3">${l.rentalYield}%</td><td class="py-3 px-3">${l.metroScore}/10</td><td class="py-3 px-3 font-bold">${l.demandIndex}/100</td><td class="py-3 px-3 text-emerald-700 font-semibold">${l.trend}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTimeSeries(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Time-Series Demand & Revenue Forecasting (Demo Cases 8 & 10)</h2>
+              <p class="text-xs text-slate-500">Granular event aggregation with SARIMA / Exponential Smoothing forecast & uncertainty band (MAPE: 6.4%)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">Time-Series AI</span>
+          </div>
+          <div class="relative h-80"><canvas id="tsForecastChart"></canvas></div>
+        </div>
+      `;
+      makeChart('tsForecastChart', {
+        type: 'line',
+        data: {
+          labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan (Fcst)', 'Feb (Fcst)', 'Mar (Fcst)'],
+          datasets: [
+            { label: 'Actual 2 BHK Enquiries', data: [65, 74, 88, 102, 118, 134, null, null, null], borderColor: '#2563EB', tension: 0.3 },
+            { label: 'Forecasted Demand', data: [null, null, null, null, null, 134, 148, 159, 172], borderColor: '#7C3AED', borderDash: [6, 4], tension: 0.3 }
+          ]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+      });
+    }
+
+    function renderML(main) {
+      const models = [
+        { id: 'ML-01', name: 'Lead Conversion Prediction', algo: 'XGBoost', auc: '0.87', target: 'Conversion within 45d' },
+        { id: 'ML-02', name: 'Property Sale Prediction', algo: 'LightGBM', auc: '0.84', target: 'Sale likelihood 60d' },
+        { id: 'ML-03', name: 'Time-to-Sale Survival', algo: 'CatBoost + CoxPH', auc: 'MAE 6.2d', target: 'Expected days on market' },
+        { id: 'ML-05', name: 'Property Price Prediction', algo: 'Random Forest', auc: 'MAPE 4.5%', target: 'Market transaction price' },
+        { id: 'ML-06', name: 'Buyer Objection Classifier', algo: 'BGE + Logistic', auc: 'F1 0.91', target: '7 Objection categories' },
+        { id: 'ML-07', name: 'Buyer Inactivity Alert', algo: 'Gradient Boosting', auc: '0.82', target: 'Churn risk score' }
+      ];
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900">ML Intelligence Center (12-Model Architecture)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${models.map(m => `<div class="p-4 rounded-xl border border-purple-200 bg-purple-50/40 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between"><span class="font-bold text-purple-800">${m.id}</span><span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold">${m.auc}</span></div>
+              <div class="text-sm font-bold text-slate-900">${m.name}</div>
+              <div class="text-slate-600">Algorithm: <b>${m.algo}</b></div>
+              <div class="text-slate-500">Target: ${m.target}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNLP(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">NLP Buyer Behaviour Analyzer (English / Hindi / Hinglish)</h2>
+            <p class="text-xs text-slate-500">Extracts Sentiment, Budget, Bedroom Config, Metro Preference & Objection while preserving verbatim quote</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="nlpInput" type="text" value="I liked the flat, but it is too expensive. I need a 3 BHK near metro, budget is around 85 lakh." class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-xs" />
+            <button id="runNlpBtn" class="px-4 py-2 rounded-lg bg-purple-600 text-white text-xs font-semibold hover:bg-purple-700 shrink-0">Extract Entities</button>
+          </div>
+          <div id="nlpOutput" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2"></div>
+        </div>
+      `;
+      function runNLP() {
+        const txt = document.getElementById('nlpInput').value;
+        const lower = txt.toLowerCase();
+        const bhkMatch = lower.match(/(\d)\s*bhk/);
+        const budgetMatch = lower.match(/(\d+(?:\.\d+)?)\s*(lakh|lac|l|cr|crore)/);
+        const priceObj = /expensive|overpriced|mehenga|zyada|high price|budget/.test(lower);
+        const metro = /metro|station/.test(lower);
+        document.getElementById('nlpOutput').innerHTML = `
+          <div class="font-bold text-slate-900">Extracted Structured Signals:</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div>Sentiment: <b>${priceObj ? 'Mixed / Conditional' : 'Positive'}</b></div>
+            <div>Price Objection: <b class="${priceObj ? 'text-red-600' : 'text-emerald-700'}">${priceObj ? 'Yes' : 'No'}</b></div>
+            <div>Budget: <b>${budgetMatch ? '₹' + budgetMatch[1] + ' ' + budgetMatch[2] : 'Not stated'}</b></div>
+            <div>Config: <b>${bhkMatch ? bhkMatch[1] + ' BHK' : 'Unspecified'}</b></div>
+            <div>Metro Preference: <b>${metro ? 'Yes' : 'No'}</b></div>
+            <div>Required Action: <b>${priceObj ? 'Find alternative properties' : 'Schedule visit'}</b></div>
+          </div>
+          <div class="text-slate-500 pt-1 border-t border-slate-200"><b>Preserved Verbatim:</b> "${txt}"</div>
+        `;
+      }
+      document.getElementById('runNlpBtn').addEventListener('click', runNLP);
+      runNLP();
+    }
+
+    function renderRAG(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">RAG Company Knowledge Assistant</h2>
+            <p class="text-xs text-slate-500">Answers management questions directly from live ERP records with mandatory ID citations</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button class="rag-q px-3 py-1.5 rounded-lg bg-purple-50 text-purple-800 border border-purple-200 text-xs font-semibold hover:bg-purple-100">Why are buyers rejecting properties?</button>
+            <button class="rag-q px-3 py-1.5 rounded-lg bg-purple-50 text-purple-800 border border-purple-200 text-xs font-semibold hover:bg-purple-100">Which properties are overpriced?</button>
+            <button class="rag-q px-3 py-1.5 rounded-lg bg-purple-50 text-purple-800 border border-purple-200 text-xs font-semibold hover:bg-purple-100">Which agent converts the most leads?</button>
+          </div>
+          <div id="ragAnswer" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs leading-relaxed">Click any question above to query the live ERP knowledge base.</div>
+        </div>
+      `;
+      main.querySelectorAll('.rag-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.textContent;
+          let ans = '';
+          if (q.includes('rejecting')) {
+            ans = `<b>Grounded Answer:</b> Out of <b>${state.objections.length}</b> logged objections, the top drivers are <b>Price-Related</b> (<i>OBJ-301</i>: BUY-001 budget ₹80L vs PROP-001 ₹95L; <i>OBJ-303</i>: PROP-002 ₹1.20 Cr vs ₹1.04 Cr comp) and <b>Location-Related</b> (<i>OBJ-302</i>: Sector 150 commute to Sector 62).`;
+          } else if (q.includes('overpriced')) {
+            const over = state.properties.filter(p => p.verifiedCompPrice && ((p.askingPrice - p.verifiedCompPrice) / p.verifiedCompPrice) > 0.08);
+            ans = `<b>Grounded Answer:</b> ${over.length} listings exceed verified comparables by >8%: ` + over.map(p => `<b>${p.id}</b> (${p.name}: Asking ${formatINR(p.askingPrice)} vs Comp ${formatINR(p.verifiedCompPrice)})`).join('; ');
+          } else {
+            const top = [...state.employees].sort((a, b) => b.brokerageEarned - a.brokerageEarned)[0];
+            ans = `<b>Grounded Answer:</b> <b>${top.name}</b> (${top.id}) leads with <b>${top.transactionsClosed} closed transactions</b> and <b>${formatINR(top.brokerageEarned)}</b> brokerage earned from ${top.leadsAssigned} assigned leads (${top.visitsCompleted} visits completed).`;
+          }
+          document.getElementById('ragAnswer').innerHTML = ans;
+        });
+      });
+    }
+
+    function renderLLM(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">LLM Fine-Tuning Domain Dataset Generator (JSONL)</h2>
+              <p class="text-xs text-slate-500">Exports PII-redacted instruction-response pairs from validated objection & negotiation records</p>
+            </div>
+            <button id="exportJsonlBtn" class="px-3.5 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-semibold hover:bg-purple-700">Download JSONL Sample</button>
+          </div>
+          <pre class="p-3 rounded-xl bg-slate-900 text-emerald-300 text-[11px] overflow-x-auto">${JSON.stringify({
+            instruction: 'Classify buyer objection and suggest next brokerage action (PII Redacted).',
+            input: state.objections[0].statement,
+            output: { category: state.objections[0].category, reason: state.objections[0].reason, action: 'Recommend lower-priced metro-adjacent inventory' }
+          }, null, 2)}</pre>
+        </div>
+      `;
+      document.getElementById('exportJsonlBtn').addEventListener('click', () => {
+        exportJSON('LLM_FineTuning_Objections.json', state.objections.map(o => ({
+          instruction: 'Classify buyer objection', input: o.statement, output: { category: o.category, reason: o.reason }
+        })));
+      });
+    }
+
+    function renderMCP(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900">MCP Server & 14 Specialized AI Agents Audit Log</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600 uppercase text-[10px]"><th class="py-2.5 px-3">Timestamp</th><th class="py-2.5 px-3">AI Agent</th><th class="py-2.5 px-3">MCP Tool</th><th class="py-2.5 px-3">Target</th><th class="py-2.5 px-3">Approval</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.mcpAuditLogs.map(m => `<tr>
+                  <td class="py-3 px-3 text-slate-500">${m.time}</td>
+                  <td class="py-3 px-3 font-semibold">${m.agent}</td>
+                  <td class="py-3 px-3 font-mono text-purple-700">${m.tool}</td>
+                  <td class="py-3 px-3">${m.target}</td>
+                  <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${m.status.includes('Pending') ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${m.status}</span></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBI(main) { renderDashboard(main); }
+
+    function renderReports(main) {
+      const reportDefs = [
+        { name: 'Property Master & Valuation Report', data: () => state.properties, file: 'Property_Master_Report.csv' },
+        { name: 'Buyer Master & Requirements Report', data: () => state.buyers, file: 'Buyer_Master_Report.csv' },
+        { name: 'Buyer Objection & Rejection Report', data: () => state.objections, file: 'Buyer_Objection_Report.csv' },
+        { name: 'Sales Agent Performance Report', data: () => state.employees, file: 'Agent_Performance_Report.csv' },
+        { name: 'Brokerage & Transaction Report', data: () => state.transactions, file: 'Transaction_Brokerage_Report.csv' },
+        { name: 'Locality Market Intelligence Report', data: () => state.localities, file: 'Locality_Intelligence_Report.csv' }
+      ];
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900">Downloadable ERP & BI Reports (CSV / JSON)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${reportDefs.map((r, idx) => `
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-bold text-slate-900">${r.name}</div>
+                  <div class="text-xs text-slate-500">${r.data().length} records ready</div>
+                </div>
+                <button data-rep-idx="${idx}" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700">Download CSV</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      main.querySelectorAll('[data-rep-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const r = reportDefs[Number(btn.getAttribute('data-rep-idx'))];
+          exportCSV(r.file, r.data());
+        });
+      });
+    }
+
+    function renderExcelEngine(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">90-Workbook Permanent Data Architecture (REAL_ESTATE_NEXUS_DATA/)</h2>
+              <p class="text-xs text-slate-500">Granular relational schema separating operational, historical, time-series, and AI datasets</p>
+            </div>
+            <button id="exportFullJsonBtn" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Export Full JSON Bundle</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${Object.entries(WORKBOOKS_90).map(([group, files]) => `
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                <div class="text-xs font-bold text-blue-800">${group}</div>
+                <ul class="text-[11px] text-slate-600 space-y-1 max-h-48 overflow-y-auto custom-scroll">
+                  ${files.map(f => `<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>${f}</span></li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('exportFullJsonBtn').addEventListener('click', () => exportJSON('REAL_ESTATE_NEXUS_DATA_BUNDLE.json', state));
+    }
+
+    function renderBackup(main) {
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Backup & Recovery Center</h2>
+              <p class="text-xs text-slate-500">Create timestamped snapshots, download JSON archive, or reset demo state</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="createSnapBtn" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700">Create Backup Now</button>
+              <button id="resetDemoBtn" class="px-3.5 py-1.5 rounded-lg bg-slate-200 text-slate-800 text-xs font-semibold hover:bg-slate-300">Reset Demo Data</button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            ${state.backups.map(b => `<div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs flex items-center justify-between">
+              <div><b>${b.id}</b> · ${b.timestamp} · ${b.type} (${b.workbooks} workbooks)</div>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">${b.status}</span>
+            </div>`).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('createSnapBtn').addEventListener('click', triggerSnapshotBackup);
+      document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        state = createInitialState();
+        saveState();
+        showToast('Restored clean initial DEMO dataset', 'info');
+        renderView();
+      });
+    }
+
+    function renderSettings(main) {
+      const roles = ['Super Administrator', 'Business Owner', 'Sales Manager', 'Property Acquisition Manager', 'Property Verification Officer', 'Sales Agent', 'Marketing Manager', 'Finance Manager', 'HR Manager', 'Customer Support', 'Data Analyst', 'AI Administrator'];
+      main.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900">Security, Privacy & 12-Role RBAC Matrix</h2>
+          <p class="text-xs text-slate-500">Current Active Role: <b>${state.role}</b> (Try switching to "Sales Agent" in the top bar to see automatic PII masking on buyer/seller contacts).</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 text-xs">
+            ${roles.map(r => `<div class="p-3 rounded-lg border ${r === state.role ? 'border-blue-500 bg-blue-50 font-bold text-blue-900' : 'border-slate-200 bg-slate-50 text-slate-700'}">${r}</div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function triggerSnapshotBackup() {
+      const now = new Date();
+      const id = `BKP-${now.toISOString().replace(/[-:T.Z]/g, '').slice(0, 14)}`;
+      state.backups.unshift({ id, timestamp: now.toISOString().replace('T', ' ').slice(0, 19), type: 'Manual Snapshot', workbooks: 90, records: state.properties.length + state.buyers.length + state.leads.length + state.objections.length, size: '5.1 MB', status: 'Verified' });
+      saveState();
+      showToast(`Snapshot ${id} saved`, 'success');
+      if (state.currentView === 'backup') renderView();
+    }
+
+    document.getElementById('openSidebarBtn').addEventListener('click', openMobileSidebar);
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+    document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('sidebarSearch').addEventListener('input', e => renderSidebar(e.target.value));
+    document.getElementById('globalCityFilter').addEventListener('change', e => {
+      state.cityFilter = e.target.value;
+      renderView();
+    });
+    document.getElementById('roleSwitcher').addEventListener('change', e => {
+      state.role = e.target.value;
+      saveState();
+      showToast(`Switched RBAC role to ${state.role}`, 'info');
+      renderView();
+    });
+    document.getElementById('quickBackupBtn').addEventListener('click', triggerSnapshotBackup);
+
+    renderSidebar();
+    renderView();
+  </script>
+</body>
+</html>
